@@ -80,8 +80,8 @@ def us_panel(img, t, x0, y0, sc_, labels=0, needle=None, wire=False, tent=0.0, t
         txt(d, (cap[0], cap[1] - 44 * k - 10), "?", 30, YEL, anchor="ms", stroke=5)
     elif labels == 2:
         fs_ = 16 if k < 1.5 else 20
-        txt(d, (ijp[0], y0 + 6), "IJ: SQUASHES", fs_, GREEN, anchor="ma", stroke=4)
-        txt(d, (cap[0], y0 + 6), "CAROTID: PULSES", fs_, RED, anchor="ma", stroke=4)
+        txt(d, (x0 + 8, y0 + 8), "IJ = SQUASHES", fs_ - 2, GREEN, anchor="la", stroke=4)
+        txt(d, (x0 + w - 8, y0 + 8), "CAROTID = PULSES", fs_ - 2, RED, anchor="ra", stroke=4)
     return ijp, cap
 
 SHAKE = random.Random(3)
@@ -93,6 +93,7 @@ def frame(t):
     for c in CUTS:
         if c <= t < c + 0.15: base *= 1.0 + 0.6 * (1 - (t - c) / 0.15)
     if t < 2.4 and int(t * 2.6) % 2 == 0: base[..., 0] = base[..., 0] + 18; base[..., 1:] *= 0.92
+    if S3 <= t < S4: base = (base / 255.0) ** 1.6 * 255 * 0.98  # tame the stacked hologram layers in the close needle shot
     if S5 <= t < S6: base[..., 1] *= 0.62; base[..., 2] *= 0.7; base[..., 0] *= 1.05
     img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
     hp = 0.3; mapv = 52; boss_txt = "BOSS #03"; flash = True
