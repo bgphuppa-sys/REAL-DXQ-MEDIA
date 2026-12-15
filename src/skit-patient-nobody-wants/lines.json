@@ -1,0 +1,9 @@
+{"m1": ["MEDICINE", "am_michael", 1.18, "Seventy-year-old uncle. Belly pain. Confused. That's surgical. Refer!"],
+ "s1": ["SURGERY", "bm_george", 1.08, "Abdomen's soft. Not surgical. Get a CT."],
+ "s2": ["SURGERY", "bm_george", 1.08, "CT shows... a tiny bone spur. Ortho!"],
+ "o1": ["ORTHO", "am_onyx", 1.0, "That spur is older than me. Not ortho. He's confused. Medicine!"],
+ "m2": ["MEDICINE", "am_michael", 1.22, "He's back?! Another CT!"],
+ "i1": ["INTERN", "am_liam", 1.0, "Umm... has anyone checked if he's peed today?"],
+ "u1": ["UNCLE", "hm_omega", 0.95, "Ahhh... beta, I just needed to pee."],
+ "m3": ["MEDICINE", "am_michael", 1.1, "Okay... so who's writing the discharge?"],
+ "n1": ["DRXQUEST", "af_heart", 1.1, "Belly pain plus confusion in an older man? Bladder scan before the CT."]}

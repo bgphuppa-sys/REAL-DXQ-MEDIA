@@ -1,6 +1,14 @@
-# Next 5 reels: Night-Duty Boss series (#05–#09)
+# Next 5 reels: Night-Duty Boss series + the new comedy-skit pillar
 
-Boss #04 (tension pneumothorax → needle decompression, 3D, fast-cut) is done and ready to post today. This plan covers the next five.
+Done and ready to post:
+- Boss #04: tension pneumothorax → needle decompression, 3D, fast-cut.
+- **Skit #01: "The patient nobody wants"**, a referral ping-pong voxel sitcom whose punchline is the bladder pearl. See `2026-12-15-skit-patient-nobody-wants-POST.md` for the full reverse-engineering of the reference reel.
+
+**New strategy: alternate the two pillars.**
+- **Boss reels** (procedure + quiz) earn **saves** and authority.
+- **Skits** (specialty rivalry + one clinical pearl as the punchline) earn **shares and tags**, the fastest route to non-follower reach. Every share pulls in a whole WhatsApp duty group.
+
+Alternating keeps the feed educational while comedy feeds the algorithm.
 
 ## What the evidence says
 
@@ -22,7 +30,7 @@ The 3D hologram + quiz + twist format hits all five.
 - I could not pull competitor-level numbers (views or saves per creator). The vidIQ account has 0 credits until 19 Dec, and third-party Instagram viewers are blocked from this environment.
 - When credits reset, run an outlier search on "medical animation", "procedure", "NEET PG" and "emergency medicine" reels, then update this table with what's over-performing.
 
-## The formula (keep it identical every time)
+## The Boss formula (keep it identical every time)
 
 1. **Frame 0 is already moving.** A POV boss hook in 6 words or fewer, plus a zoom punch and an alarm.
 2. **Fast cuts.** A new angle every 1.5–2 s, a whoosh on every cut and a speed ramp into a "SLOW MOTION" money shot. First used on #04; confirm it against #03 in Insights.
@@ -31,24 +39,45 @@ The 3D hologram + quiz + twist format hits all five.
 5. **Save-bait twist.** One safety rule people screenshot.
 6. **CTA.** "Save this before…" + "Send to your [duty/trauma] partner". Shares and saves drive non-follower reach.
 
+
+## The skit formula (from the reverse-engineered reference + our own layer)
+
+1. **A POV title on frame 0** ("POV: the patient nobody wants") with a character already mid-panic.
+2. **One rivalry loop that everybody has lived:** referrals, handover or a 3 am call. Give each department one voice and one colour, with a speaker-tag pill above word-by-word captions so it works on mute.
+3. **A cut every 1.5–2 s.** Stamp a word on every rejection ("REFER!", "NOT OURS"), add a ping-pong montage and a HUD counter that escalates.
+4. **The quiet character asks the obvious question.** Record scratch, freeze frame.
+5. **The pearl is the punchline,** with a game "SECRET BOSS DEFEATED" layer.
+6. **A REAL TALK end card** carrying one evidence-checked line, plus a "send this to the department that…" CTA (shares) and "save for night duty" (saves).
+7. **Length 35–45 s.** The reference ran 60 s; shorter holds better on a cold audience.
+
 ## The next five
 
-| # | Topic | Hook (on screen) | Quiz (A/B/C) | Answer | Shock stat / twist | 3D build |
+| # | Pillar | Topic | Hook (on screen) | Core beat | Pearl / twist (fact-check before scripting) | 3D build |
 |---|---|---|---|---|---|---|
-| 05 | Intubation / RSI | POV: the tube went in… but where? | Fogging in the tube, chest rising, SpO2 still dropping. Next? A Trust the fog · B Waveform ETCO2 · C Listen to the stomach | B | No trace = wrong place. Fogging happens in oesophageal tubes too. | Airway hologram (trachea, larynx, oesophagus); tube slides past the cords, then cuts to the oesophagus; ETCO2 waveform HUD goes flat |
-| 06 | Hyperkalaemia | POV: K+ 7.8 and the ECG is melting | First drug? A Insulin–dextrose · B Calcium gluconate · C Salbutamol | B (protects the myocardium) | Calcium doesn't lower K+. Shift it, then remove it. | ECG morphing from peaked T to sine wave; 3D heart flickering; calcium "shield" bubble |
-| 07 | Cricothyroidotomy (CICO) | POV: can't intubate, can't oxygenate | Where do you cut? A Thyroid cartilage · B Cricothyroid membrane · C Between tracheal rings 2–3 | B (scalpel–bougie–tube) | Don't wait for the SpO2 to hit zero. Declare CICO out loud. | Larynx hologram from BodyParts3D (thyroid, cricoid); laryngeal handshake; scalpel–bougie–tube in slow motion |
-| 08 | Lumbar puncture | POV: the needle hit bone (again) | Which space? A L1–L2 · B L3–L4/L4–L5 via Tuffier's line · C T12–L1 | B (below the conus) | Suspected raised ICP or focal signs? Image first. | Lumbar spine hologram; Tuffier's line glowing across the iliac crests; slow-motion "pop" into the theca |
-| 09 | Anaphylaxis | POV: the airway has 10 minutes | Adult adrenaline? A 1 mg IV push · B 0.5 mg IM, anterolateral thigh · C 0.5 mg subcutaneous, arm | B (0.5 mg of 1 mg/mL IM; repeat after 5 min if no better) | Never push 1 mg/mL adrenaline IV. Wrong route, wrong dose. | Airway swelling hologram, BP crashing on the HUD, autoinjector into the thigh in slow motion |
+| 05 | Boss | Intubation / RSI | POV: the tube went in… but where? | Quiz: fogging in the tube, chest rising, SpO2 still dropping. A Trust the fog · B Waveform ETCO2 · C Listen to the stomach → **B** | No trace = wrong place. Fogging happens in oesophageal tubes too. | Airway hologram (trachea, larynx, oesophagus); tube slides past the cords, then cuts to the oesophagus; ETCO2 HUD goes flat |
+| 06 | Skit #02 | Stroke code chaos | POV: CODE STROKE at 3 am | Everyone sprints: CT booked, neuro paged, thrombolysis cart flying, a door-to-needle timer on the HUD. The intern holds up a glucometer: "1.8". | **Check glucose before thrombolysis.** Hypoglycaemia mimics stroke, and glucose is the one test AHA/ASA guidance requires before IV thrombolysis. | Same voxel cast + corridor; add the CT room and a thrombolysis cart; "STROKE MIMIC DEFEATED" |
+| 07 | Boss | Hyperkalaemia | POV: K+ 7.8 and the ECG is melting | Quiz, first drug: A Insulin–dextrose · B Calcium gluconate · C Salbutamol → **B** | Calcium doesn't lower K+. Shift it, then remove it. | ECG morphing from peaked T to sine wave; 3D heart flickering; calcium "shield" bubble |
+| 08 | Skit #03 | "SpO2 84%!" panic | POV: the monitor says 84% and the patient is eating samosa | Rapid response escalates (NRBM, ABG, ICU call) while the patient chats happily. The nurse points at the flat, wobbly pleth trace on cold fingers. | **Treat the patient, not the number: check the pleth waveform and probe site.** A bad trace means a bad SpO2. If in doubt, get an ABG. | Ward bed + monitor cutaways; pleth waveform overlay; "ARTEFACT BOSS DEFEATED" |
+| 09 | Boss | Cricothyroidotomy (CICO) | POV: can't intubate, can't oxygenate | Quiz, where do you cut? A Thyroid cartilage · B Cricothyroid membrane · C Between tracheal rings 2–3 → **B** (scalpel–bougie–tube) | Don't wait for the SpO2 to hit zero. Declare CICO out loud. | Larynx hologram from BodyParts3D; laryngeal handshake; scalpel–bougie–tube in slow motion |
 
-Why #07 is new: it extends the airway arc after #05, it is the most dramatic procedure in the list, and BodyParts3D has the larynx meshes, so the 3D build is quick.
+**Backlog:**
+- Lumbar puncture (Boss): Tuffier's line.
+- Anaphylaxis (Boss): 0.5 mg IM thigh, never 1 mg/mL IV.
+- Skit: "Handover: 'nothing much'". The bed list is on fire; pearl: SBAR.
+- Skit: "Fever workup nobody needed". Everyone orders cultures, nobody looks at the cannula site.
+
+**Why this order:**
+- #05 and #06 both build on today's posts. #05 continues the Boss streak. #06 reuses the skit cast and set, so it renders in about a third of the time.
+- #08 is the most relatable skit in the list: every resident has seen the 84% panic.
+- #09 finishes the airway arc after #05.
 
 ## Cadence and testing
 
-- **Rhythm:** 2 reels a week, same weekday time slot, same series naming ("Boss #0X").
+- **Rhythm:** 2 reels a week, same weekday time slot, same series naming ("Boss #0X" / "Night-duty skit #0X"), alternating the two pillars.
 - **Pin the quiz question as the first comment.** Reply to every comment in the first hour.
 - **Cross-link sequels.** #04 is the sequel to your ICDT hit, so share the ICDT reel to your story on the day #04 goes out.
 - **A/B tests:**
+  - Skit vs Boss: shares per 1k views and follows per 1k views after 72 h. Expect skits to win on shares and Boss reels on saves; keep alternating unless one pillar wins both.
   - Fast-cut (#04) vs slower (#03): skip rate and average watch after 48 h.
   - Pixel vs 3D on the same topic 10–14 days apart.
 - **Fact-check before scripting each reel.** Check the key numbers against current guidance (ATLS, Resuscitation Council UK / AHA, Difficult Airway Society, local protocol). Keep "Illustrative · AI voice" on screen.
