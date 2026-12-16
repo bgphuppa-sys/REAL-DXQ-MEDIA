@@ -10,6 +10,15 @@ Done and ready to post:
 
 Alternating keeps the feed educational while comedy feeds the algorithm.
 
+## Scoreboard: what the data has said so far
+
+| Reel | Views | Avg watch | Shares | Saves | Comments | Lesson |
+|---|---|---|---|---|---|---|
+| ICDT (Boss, motion) | ~6× typical | 12 s | – | – | yes (quiz) | The procedure + quiz format gets reach |
+| **Skit #01 "The patient nobody wants"** (about 7 h in) | 2,563 (1,885 viewers) | **20 s**, best ever | 10 | 3 | **0** | Comedy holds attention and gets shared, but a skit without a question gets no comments |
+
+**The rule from now on: every skit carries a freeze-frame A/B/C quiz, and every Boss reel carries one comedic beat.** Skit #02 "CODE STROKE" (done, `2026-12-16-skit-code-stroke-POST.md`) is the first hybrid. The answer is hidden on screen from second 0 (the HUD shows "GRBS ??"), so viewers comment and rewatch.
+
 ## What the evidence says
 
 **Your own Insights** are the strongest data we have:
@@ -55,7 +64,7 @@ The 3D hologram + quiz + twist format hits all five.
 | # | Pillar | Topic | Hook (on screen) | Core beat | Pearl / twist (fact-check before scripting) | 3D build |
 |---|---|---|---|---|---|---|
 | 05 | Boss | Intubation / RSI | POV: the tube went in… but where? | Quiz: fogging in the tube, chest rising, SpO2 still dropping. A Trust the fog · B Waveform ETCO2 · C Listen to the stomach → **B** | No trace = wrong place. Fogging happens in oesophageal tubes too. | Airway hologram (trachea, larynx, oesophagus); tube slides past the cords, then cuts to the oesophagus; ETCO2 HUD goes flat |
-| 06 | Skit #02 | Stroke code chaos | POV: CODE STROKE at 3 am | Everyone sprints: CT booked, neuro paged, thrombolysis cart flying, a door-to-needle timer on the HUD. The intern holds up a glucometer: "1.8". | **Check glucose before thrombolysis.** Hypoglycaemia mimics stroke, and glucose is the one test AHA/ASA guidance requires before IV thrombolysis. | Same voxel cast + corridor; add the CT room and a thrombolysis cart; "STROKE MIMIC DEFEATED" |
+| 06 ✅ | Skit #02 (made 16 Dec) | Stroke code chaos | POV: CODE STROKE at 3 am | Everyone sprints: CT booked, neuro paged, thrombolysis cart flying, a door-to-needle timer on the HUD. The intern holds up a glucometer: "1.8". | **Check glucose before thrombolysis.** Hypoglycaemia mimics stroke, and glucose is the one test AHA/ASA guidance requires before IV thrombolysis. | Same voxel cast + corridor; add the CT room and a thrombolysis cart; "STROKE MIMIC DEFEATED" |
 | 07 | Boss | Hyperkalaemia | POV: K+ 7.8 and the ECG is melting | Quiz, first drug: A Insulin–dextrose · B Calcium gluconate · C Salbutamol → **B** | Calcium doesn't lower K+. Shift it, then remove it. | ECG morphing from peaked T to sine wave; 3D heart flickering; calcium "shield" bubble |
 | 08 | Skit #03 | "SpO2 84%!" panic | POV: the monitor says 84% and the patient is eating samosa | Rapid response escalates (NRBM, ABG, ICU call) while the patient chats happily. The nurse points at the flat, wobbly pleth trace on cold fingers. | **Treat the patient, not the number: check the pleth waveform and probe site.** A bad trace means a bad SpO2. If in doubt, get an ABG. | Ward bed + monitor cutaways; pleth waveform overlay; "ARTEFACT BOSS DEFEATED" |
 | 09 | Boss | Cricothyroidotomy (CICO) | POV: can't intubate, can't oxygenate | Quiz, where do you cut? A Thyroid cartilage · B Cricothyroid membrane · C Between tracheal rings 2–3 → **B** (scalpel–bougie–tube) | Don't wait for the SpO2 to hit zero. Declare CICO out loud. | Larynx hologram from BodyParts3D; laryngeal handshake; scalpel–bougie–tube in slow motion |

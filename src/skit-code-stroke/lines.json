@@ -1,0 +1,11 @@
+{
+ "m1": ["MEDICINE", "am_michael", 1.15, "Code stroke! Uncle's back! Right arm weak, speech slurred!"],
+ "n1": ["NEURO", "bm_lewis", 1.12, "NIHSS twelve. The clock is ticking. CT, now. Run!"],
+ "n2": ["NEURO", "bm_lewis", 1.12, "No bleed! Draw up the thrombolysis. Go, go, go!"],
+ "q1": ["DRXQUEST", "af_heart", 1.12, "Wait! What did nobody check? A, CT angio. B, the sugar. C, the BP."],
+ "i1": ["INTERN", "am_liam", 1.0, "Umm, sir... the GRBS is thirty-eight."],
+ "m2": ["MEDICINE", "am_michael", 1.15, "Twenty-five percent dextrose. Now!"],
+ "u1": ["UNCLE", "hm_omega", 0.98, "Arre beta... I took my sugar tablet, and skipped breakfast."],
+ "n3": ["NEURO", "bm_lewis", 1.05, "Cancel the code stroke. Nobody saw anything."],
+ "e1": ["DRXQUEST", "af_heart", 1.1, "Stroke signs? Check the sugar before you thrombolyse. Low sugar is a classic stroke mimic."]
+}
