@@ -91,3 +91,12 @@ The 3D hologram + quiz + twist format hits all five.
   - Pixel vs 3D on the same topic 10–14 days apart.
 - **Fact-check before scripting each reel.** Check the key numbers against current guidance (ATLS, Resuscitation Council UK / AHA, Difficult Airway Society, local protocol). Keep "Illustrative · AI voice" on screen.
 - **Track per reel:** skip rate (target below 40%), average watch (target 12 s or more), saves per 1k views, shares per 1k views, follows. Double down on whichever twist gets the most saves.
+
+## Update 17 Dec: "THE NUMBERS LIE" two-parter made
+- ✅ Skit #03 "SpO2 84%" (replaces planned #08): `reels/2026-12-17-skit-spo2-84.mp4`. Post first.
+- ✅ Skit #04 "K+ 7.8" (pseudohyperkalaemia): `reels/2026-12-17-skit-k-7-8.mp4`. Post about 24 h after part 1.
+- New mechanics:
+  - a series tag in the HUD ("THE NUMBERS LIE 1/2") plus a "follow for part 2" card
+  - the clue hidden in the HUD from frame 1 (junk pleth / "SAMPLE: HAEMOLYSED")
+  - the running gag "Nobody saw anything"
+- Next: Boss #05 RSI/ETCO2, then Boss #07 hyperkalaemia, which follows naturally from part 2.
