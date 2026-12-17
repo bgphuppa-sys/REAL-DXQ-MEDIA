@@ -100,3 +100,33 @@ The 3D hologram + quiz + twist format hits all five.
   - the clue hidden in the HUD from frame 1 (junk pleth / "SAMPLE: HAEMOLYSED")
   - the running gag "Nobody saw anything"
 - Next: Boss #05 RSI/ETCO2, then Boss #07 hyperkalaemia, which follows naturally from part 2.
+
+## Update 17 Dec (night): SpO2 84% retention post-mortem, then the short format
+**What the Insights screenshots showed for SpO2 84%** (about 3.5 h after posting):
+- **Reach:** 1.4K views and 1,131 viewers. 99.9% were non-followers; 87% came from the Reels tab.
+- **Watch:**
+  - Average watch 17 s of 41 s.
+  - Skip rate 35.3%, lower than typical (good).
+- **Engagement:** 24 likes, 3 saves, 4 shares, 0 comments, 0 follows. Like, save and share rates were all below typical.
+- **The retention curve fell in three places:**
+  1. ~45% were lost in the first ~5 s.
+  2. ~10–12% more were lost at 15–19 s: the 6-s freeze quiz. It got 0 comments, the second time the A/B/C quiz has failed.
+  3. The curve went from ~35% to ~15% during the 6.5-s dim end card. 0 follows, so "follow for part 2" did not convert.
+
+**Rules for the next reels (the short format):**
+- 18–21 s total.
+- The hook is readable in frame 1, and the first word is spoken at 0.15 s.
+- Cut every 1–1.5 s.
+- No freeze quiz. Use "SPOT THE MISTAKE" / a hidden-in-plain-sight gag instead: the story never stops.
+- One big punchline stamp.
+- The pearl card goes over live action (light dim, about 3.6 s). No separate end card.
+- A tag prompt aimed at a person ("tag the aunty who…", "tag the intern who…"). No "follow for part 2".
+- A changing HUD status plus a progress bar, so there's always something about to change.
+- A loopable last frame.
+
+**Made with it:**
+- ✅ Skit #05 "NBM SINCE MIDNIGHT" (samosa, pre-op fasting): `reels/2026-12-17-skit-nbm-samosa.mp4`
+- ✅ Skit #06 "THE RAKHI CUFF" (paediatric BP cuff on an adult): `reels/2026-12-17-skit-rakhi-cuff.mp4`
+- K+ 7.8 (part 2, old 42-s format): hold it. Post it only after the two short reels, or re-cut it to the short format.
+
+**What to compare after 48 h:** average watch as a % of length (target ≥70%), comments per 1k views, shares per 1k views, and the shape of the retention curve against SpO2 84%.

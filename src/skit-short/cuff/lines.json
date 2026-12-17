@@ -1,0 +1,8 @@
+{
+ "i1": ["INTERN", "am_liam", 1.1, "Sir! BP one eighty-six by one-oh-eight!"],
+ "m1": ["MEDICINE", "am_michael", 1.15, "Labetalol! Wait... which cuff did you use?"],
+ "i2": ["INTERN", "am_liam", 1.05, "The free one, sir. From paediatrics."],
+ "m2": ["MEDICINE", "am_michael", 1.15, "Adult cuff. Now!"],
+ "u1": ["UNCLE", "hm_omega", 1.0, "Beta, I thought it was a rakhi."],
+ "e1": ["DRXQUEST", "af_heart", 1.15, "Cuff too small? BP reads falsely high. The cuff must wrap most of the arm."]
+}

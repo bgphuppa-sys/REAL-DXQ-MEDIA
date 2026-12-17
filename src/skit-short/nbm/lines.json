@@ -1,0 +1,8 @@
+{
+ "a1": ["ANAESTHESIA", "bm_george", 1.1, "Uncle, surgery in ten minutes. Nil by mouth since midnight, right?"],
+ "u1": ["UNCLE", "hm_omega", 1.0, "Of course, beta! Not even water!"],
+ "w1": ["AUNTY", "hf_alpha", 1.05, "And the samosas I gave him at six? He ate only two."],
+ "a2": ["ANAESTHESIA", "bm_george", 0.95, "Case. Cancelled."],
+ "u2": ["UNCLE", "hm_omega", 1.0, "Arre beta... they were small samosas."],
+ "e1": ["DRXQUEST", "af_heart", 1.15, "Fried food? Eight hours. Light meal, six. Clear fluids, two."]
+}
