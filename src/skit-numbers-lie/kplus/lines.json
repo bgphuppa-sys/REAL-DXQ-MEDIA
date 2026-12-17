@@ -1,0 +1,62 @@
+{
+ "i1": [
+  "INTERN",
+  "am_liam",
+  1.08,
+  "Sir! Sir! Potassium seven point eight! Uncle is going to arrest!"
+ ],
+ "m1": [
+  "MEDICINE",
+  "am_michael",
+  1.2,
+  "Seven point eight?! Calcium gluconate! Insulin dextrose! Call nephro!"
+ ],
+ "a1": [
+  "NEPHRO",
+  "am_onyx",
+  1.05,
+  "Seven point eight? Femoral line. Dialysis. Tonight."
+ ],
+ "u1": [
+  "UNCLE",
+  "hm_omega",
+  0.98,
+  "Beta... I'm reading the newspaper."
+ ],
+ "q1": [
+  "DRXQUEST",
+  "af_heart",
+  1.15,
+  "Wait! The ECG is normal. Next step? A, dialyse. B, repeat on a gas. C, call cardiology."
+ ],
+ "i2": [
+  "INTERN",
+  "am_liam",
+  1.05,
+  "Umm, sir... the report says haemolysed. And I made him pump his fist fifty times."
+ ],
+ "m2": [
+  "MEDICINE",
+  "am_michael",
+  1.15,
+  "Blood gas. Loose tourniquet. No fist pumping!"
+ ],
+ "u2": [
+  "UNCLE",
+  "hm_omega",
+  0.98,
+  "Arre beta, fifty times? Now my arm needs dialysis."
+ ],
+ "a2": [
+  "NEPHRO",
+  "am_onyx",
+  1.05,
+  "Wheel the machine back. Nobody saw anything."
+ ],
+ "e1": [
+  "DRXQUEST",
+  "af_heart",
+  1.1,
+  "Shocking potassium in a smiling patient? Check the ECG, and repeat it on a gas. Haemolysis lies."
+ ]
+}

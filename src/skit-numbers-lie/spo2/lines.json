@@ -1,0 +1,62 @@
+{
+ "i1": [
+  "INTERN",
+  "am_liam",
+  1.08,
+  "Sir! Sir! SpO2 eighty-four! Uncle is crashing!"
+ ],
+ "m1": [
+  "MEDICINE",
+  "am_michael",
+  1.15,
+  "Eighty-four?! Non-rebreather! Call anaesthesia! Intubation trolley, now!"
+ ],
+ "a1": [
+  "ANAESTHESIA",
+  "bm_george",
+  1.05,
+  "Who's desaturating? Blade's ready. Let's tube him."
+ ],
+ "u1": [
+  "UNCLE",
+  "hm_omega",
+  0.98,
+  "Beta... samosa?"
+ ],
+ "q1": [
+  "DRXQUEST",
+  "af_heart",
+  1.12,
+  "Wait! What do you check first? A, the ABG. B, the pleth wave. C, the chest X-ray."
+ ],
+ "i2": [
+  "INTERN",
+  "am_liam",
+  1.05,
+  "Umm, sir... he's talking in full sentences. And the pleth wave looks like my handwriting."
+ ],
+ "m2": [
+  "MEDICINE",
+  "am_michael",
+  1.15,
+  "Hold his hand still. Warm it. Move the probe!"
+ ],
+ "u2": [
+  "UNCLE",
+  "hm_omega",
+  0.98,
+  "Arre beta, I told you. Fit like a fiddle! One more samosa?"
+ ],
+ "a2": [
+  "ANAESTHESIA",
+  "bm_george",
+  1.05,
+  "Wheel the trolley back. Nobody saw anything."
+ ],
+ "e1": [
+  "DRXQUEST",
+  "af_heart",
+  1.1,
+  "Low SpO2? Look at the patient, and the pleth wave. A messy wave means the number can't be trusted."
+ ]
+}
