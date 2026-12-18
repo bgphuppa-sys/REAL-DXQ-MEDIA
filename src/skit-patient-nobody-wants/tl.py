@@ -1,7 +1,7 @@
 # timeline for the DrXQuest night-duty skit: "The patient nobody wants"
 FPS = 30
 L = {"m1": 0.10, "s1": 5.2, "s2": 9.4, "o1": 13.1, "m2": 17.9, "i1": 22.1, "u1": 27.6, "m3": 30.3, "n1": 34.3}
-DUR = {"m1": 4.54, "s1": 3.18, "s2": 3.22, "o1": 4.37, "m2": 1.49, "i1": 2.3, "u1": 2.52, "m3": 2.35, "n1": 4.33}
+DUR = {"m1": 4.67, "s1": 3.18, "s2": 3.22, "o1": 4.37, "m2": 1.49, "i1": 2.3, "u1": 2.54, "m3": 2.35, "n1": 4.33}
 SPK = {"m1": "MED", "s1": "SURG", "s2": "SURG", "o1": "ORTHO", "m2": "MED", "i1": "INTERN", "u1": "UNCLE", "m3": "MED", "n1": None}
 END = 39.6
 # shots: (start, camera name)
