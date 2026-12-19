@@ -39,7 +39,7 @@ def tts():
         parts = _re.split(r"\{\{(.*?)\}\}", sc["say"]); ch = []
         for j, pt in enumerate(parts):
             if not pt.strip(): continue
-            s_, sr = k.create(pt.strip(), voice=S.get("voice", "bm_george"), speed=sc.get("speed", S.get("speed", 1.05)), lang="en-gb" if S.get("voice", "bm_george").startswith("b") else "en-us", is_phonemes=bool(j % 2)); ch.append(s_)
+            s_, sr = k.create(pt.strip(), voice=sc.get("voice", S.get("voice", "bm_george")), speed=sc.get("speed", S.get("speed", 1.05)), lang="en-gb" if sc.get("voice", S.get("voice", "bm_george")).startswith("b") else "en-us", is_phonemes=bool(j % 2)); ch.append(s_)
         s = np.concatenate(ch)
         sf.write(p, s, sr)
 def asr():
@@ -143,6 +143,18 @@ for t0, t1, kind in SEGS:
             Ks = np.array([drive("K", min(max(q, t0), t1 - 1e-3), 4.2) for q in ts]); b_ = smooth(Ks, 8.7, 9.5)
             sine = 0.8 * np.sin(2 * np.pi * 1.45 * ts) + 0.12 * np.sin(2 * np.pi * 2.9 * ts); out = (1 - b_) * out + b_ * sine
             bt = [b for b in bt if drive("K", min(max(b, t0), t1 - 1e-3), 4.2) < 9.0]
+    elif kind in ("pleth", "pleth_bad"):
+        tt = t0 - 0.3
+        while tt < t1 + 0.8:
+            hr = drive("HR", min(max(tt, t0), t1 - 1e-3), 80); bt.append(tt); tt += 60.0 / hr * (1 + r.uniform(-0.02, 0.02))
+        for b in bt:
+            m = (ts > b - 0.1) & (ts < b + 1.2); x = ts[m] - b
+            pw = 1.6 * (np.clip(x / 0.13, 0, 1) ** 1.6) * np.exp(-np.maximum(x - 0.13, 0) / 0.22) + 0.28 * g(x, 0.42, 0.06)
+            out[m] += pw - 0.55
+        if kind == "pleth_bad":
+            nz = np.random.default_rng(int(t0) + 4)
+            out = out * 0.18 + 0.22 * np.sin(2 * np.pi * 0.9 * ts + 1.3) * np.sin(2 * np.pi * 0.23 * ts) + 0.09 * nz.standard_normal(len(ts))
+            out = np.convolve(out, np.ones(3) / 3, mode="same")
     elif kind == "vf":
         for q in range(7):
             f = r.uniform(2.6, 7.2); a = r.uniform(0.12, 0.34); ph = r.uniform(0, 6.28); lf = r.uniform(0.2, 0.6); lp = r.uniform(0, 6.28)
@@ -266,8 +278,20 @@ def frame(tt):
         d.rounded_rectangle((PX0 - 6, PY0 - 6, PX1 + 6, PY1 + 6), radius=26, fill=(25, 40, 55, 255))
         pn = draw_trace(tt, GREEN); m = Image.new("L", pn.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, pn.width - 1, pn.height - 1), radius=22, fill=255)
         img.paste(pn, (PX0, PY0), m)
-        d.text((PX0 + 24, PY0 + 22), S.get("lead", "II"), font=font("ExtraBold", 30), fill=(120, 230, 170, 255))
+        _ld = S.get("lead", "II")
+        for q in SC[:i + 1]:
+            if q.get("lead"): _ld = q["lead"]
+        d.text((PX0 + 24, PY0 + 22), _ld, font=font("ExtraBold", 30), fill=(120, 230, 170, 255))
         d.text((PX1 - 24, PY0 + 22), "25 mm/s · ILLUSTRATIVE", font=font("SemiBold", 22), fill=(120, 230, 170, 200), anchor="ra")
+        if sc.get("timer"):
+            at_, secs = sc["timer"]; q_ = ts - at_
+            if 0 <= q_ < secs + 0.6:
+                rem = max(0.0, secs - q_); cx_, cy_, r_ = PX1 - 110, PY0 + 140, 78
+                col_ = RED if rem < 2 else (255, 176, 32)
+                d.ellipse((cx_ - r_ - 8, cy_ - r_ - 8, cx_ + r_ + 8, cy_ + r_ + 8), fill=(8, 10, 16, 235))
+                d.arc((cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_), -90, -90 + 360 * rem / secs, fill=col_ + (255,), width=14)
+                d.text((cx_, cy_ + 4), str(int(math.ceil(rem))) if rem > 0 else "0", font=font("Black", 86), fill=col_ + (255,), anchor="mm")
+                d.text((cx_, cy_ + r_ + 34), "DECIDE", font=font("ExtraBold", 26), fill=WHITE + (255,), anchor="mm")
         # tiles
         order = S.get("tile_order", list(TILES)); shown = [k for k in order if TILES[k][0][0] <= tt]
         n = max(1, len(order)); tw_ = int((980 - 20 * (n - 1)) / n)
@@ -360,8 +384,19 @@ for x in TL:
 if CARD:
     for j, f in enumerate([523, 659, 784, 1047]): add(sfx, CARD[0] + 0.05 + j * 0.07, np.sin(2 * np.pi * f * t_(0.5)) * np.exp(-t_(0.5) * 6), 0.07)
     for s, c, off in CARD[1]["bullets"]: add(sfx, CARD[0] + off, tick(), 0.5)
+for x in TL:
+    sc = SC[x["i"]]
+    if sc.get("timer"):
+        at_, secs = sc["timer"]
+        for j in range(int(secs)): add(sfx, x["s"] + at_ + j, tick(), 0.9); add(sfx, x["s"] + at_ + j + 0.02, beep(1000, 0.06, 1.0), 0.06)
+        add(sfx, x["s"] + at_ + secs, beep(1760, 0.18, 1.0), 0.1)
+    if sc.get("alarm"):
+        q = x["s"] + 0.1
+        while q < x["e"] - 0.3: [add(sfx, q + j * 0.18, beep(988, 0.12, 1.0), 0.05) for j in range(3)]; q += 1.4
 vf_t = [t0 for t0, t1, k in SEGS if k == "vf"]
-for b, k in BEATS: add(sfx, b, beep(880 if k != "pea" else 660, 0.07, 1.0), 0.05)
+for b, k in BEATS:
+    f_ = 880 if k not in ("pea", "pleth", "pleth_bad") else (440 + 6 * (drive("SPO2", b, 98) - 80) * 4 if k.startswith("pleth") else 660)
+    add(sfx, b, beep(f_, 0.07, 1.0), 0.05)
 for t0, t1, k in SEGS:
     if k == "asystole": add(sfx, t0, np.sin(2 * np.pi * 1000 * t_(t1 - t0)) * env(int((t1 - t0) * AR), 0.05, 0.1), 0.035)
     if k in ("vf", "vt"):

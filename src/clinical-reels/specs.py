@@ -112,3 +112,28 @@ SPECS["flutter"] = dict(
                        foot="Illustrative ECG. Follow your local arrhythmia protocol.", cta="SAVE THIS FOR YOUR NEXT ECG ROUND")),
         dict(say="Save this for your next ECG round.", head=[("FIXED RATE ~150", AMBER), ("THINK FLUTTER", WHITE)], gap=0.5),
     ])
+
+SPECS["quiet"] = dict(
+    series="NIGHT SHIFT · 3:00 AM", tile_order=["HR", "SPO2", "T3", "T4"], cover=0.6, lead="II",
+    scenes=[
+        dict(say="Wow. Quiet night tonight.", voice="am_liam", speed=1.0, head=[("THE INTERN SAID", WHITE), ("“QUIET NIGHT”", AMBER)], trace="sinus",
+             tiles={"HR": ("HR", 72, 72, "{:.0f}", GREEN, "bpm"), "SPO2": ("SpO2", 98, 98, "{:.0f}", GREEN, "%"), "T3": st("TIME", "03:00", WHITE), "T4": st("WARD", "CALM", GREEN)}, gap=0.25),
+        dict(say="Every nurse froze. Then the monitors went off.", head=[("EVERY NURSE", WHITE), ("FROZE", RED)], alarm=True,
+             tiles={"HR": ("HR", 72, 131, "{:.0f}", [(100, GREEN), (999, RED)], "bpm"), "T4": st("WARD", "CHAOS", RED)}, stamp=("Q-WORD SAID", RED, 0.5)),
+        dict(say="Bed one. Slurred speech. Weak arm. Stroke code?", head=[("BED 1", CYAN), ("STROKE CODE?", RED)], trace="sinus", timer=(0.2, 3),
+             tiles={"HR": ("HR", 96, 96, "{:.0f}", AMBER, "bpm"), "SPO2": ("SpO2", 97, 97, "{:.0f}", GREEN, "%"), "T3": st("SPEECH", "SLURRED", RED), "T4": st("GLUCOSE", "?", GRAY)}),
+        dict(say="Check the sugar first. Thirty-eight. Dextrose in, and he's talking again.", cap="Check the sugar first. 38. Dextrose in, and he's talking again.", head=[("CHECK THE SUGAR", GOLD), ("FIRST", WHITE)],
+             tiles={"T4": ("GLUCOSE", 38, 38, "{:.0f}", RED, "mg/dL"), "T3": st("SPEECH", "CLEAR", GREEN)}, stamp=("GLUCOSE 38", RED, 0.9), gap=0.35),
+        dict(say="Bed two. Saturation, eighty-four percent.", cap="Bed two. Saturation, 84 percent.", head=[("BED 2", CYAN), ("SpO2 84%", RED)], trace="pleth_bad", lead="PLETH", alarm=True, timer=(0.2, 3),
+             tiles={"HR": ("HR", 88, 88, "{:.0f}", AMBER, "bpm"), "SPO2": ("SpO2", 84, 84, "{:.0f}", RED, "%"), "T3": st("PATIENT", "TALKING", GREEN), "T4": st("PLETH", "?", GRAY)}),
+        dict(say="Look at the pleth wave first. Flat and noisy? Fix the probe. Ninety-eight.", cap="Look at the pleth wave first. Flat and noisy? Fix the probe. 98.", head=[("CHECK THE PLETH", GOLD), ("BEFORE YOU PANIC", WHITE)], trace="pleth",
+             tiles={"SPO2": ("SpO2", 84, 98, "{:.0f}", [(91, RED), (94, AMBER), (100, GREEN)], "%"), "T4": st("PLETH", "CLEAN", GREEN)}, callouts=[("BAD TRACE = BAD NUMBER", CYAN, 0.4)], gap=0.35),
+        dict(say="Bed three. Seventy-eight. Confused. Belly pain. C T brain?", cap="Bed three. 78. Confused. Belly pain. CT brain?", head=[("BED 3", CYAN), ("CT BRAIN?", RED)], trace="sinus", lead="II", timer=(0.2, 3),
+             tiles={"HR": ("HR", 104, 104, "{:.0f}", AMBER, "bpm"), "SPO2": ("SpO2", 97, 97, "{:.0f}", GREEN, "%"), "T3": st("MENTAL STATE", "CONFUSED", RED), "T4": st("BLADDER", "?", GRAY)}),
+        dict(say="Bladder scan first. Nine hundred mils. Catheter in, and he settles.", cap="Bladder scan first. 900 mL. Catheter in, and he settles.", head=[("BLADDER SCAN", GOLD), ("BEFORE THE CT", WHITE)],
+             tiles={"T4": ("BLADDER", 0, 900, "{:.0f}", [(400, GREEN), (9999, RED)], "mL"), "T3": st("MENTAL STATE", "SETTLING", GREEN), "HR": ("HR", 104, 84, "{:.0f}", [(100, GREEN), (999, AMBER)], "bpm")}, stamp=("RETENTION", RED, -0.4), gap=0.4),
+        dict(say="Never say the Q word. Check the boring stuff first.", cap="Never say the Q-word. Check the boring stuff first.", head=[("NEVER SAY", WHITE), ("THE Q-WORD", RED)],
+             card=dict(title="CHECK THE BORING STUFF FIRST", bullets=[("SLURRED + WEAK?|CHECK THE SUGAR", GOLD, 0.6), ("LOW SpO2?|LOOK AT THE PLETH WAVE", CYAN, 1.6), ("OLD + CONFUSED?|BLADDER SCAN", AMBER, 2.6)],
+                       foot="Illustrative. Low SpO2 with a good trace is real: treat it.", cta="SEND THIS TO THE INTERN WHO SAID IT")),
+        dict(say="Send this to the intern who said it.", head=[("NEVER SAY", WHITE), ("THE Q-WORD", RED)], gap=0.6),
+    ])
