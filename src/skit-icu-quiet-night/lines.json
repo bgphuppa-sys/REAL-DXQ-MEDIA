@@ -1,0 +1,122 @@
+{
+ "i1": [
+  "INTERN",
+  "am_liam",
+  1.0,
+  "Wow. Such a quiet night tonight."
+ ],
+ "n1": [
+  "NURSE",
+  "bf_emma",
+  1.0,
+  "You did not just say that."
+ ],
+ "n2": [
+  "NURSE2",
+  "af_sky",
+  1.15,
+  "Bed one! Slurred speech, weak right arm!"
+ ],
+ "i2": [
+  "INTERN",
+  "am_liam",
+  1.18,
+  "Stroke code! Call neuro! Get a CT!"
+ ],
+ "n3": [
+  "NURSE",
+  "bf_emma",
+  1.05,
+  "Check the sugar first."
+ ],
+ "n4": [
+  "NURSE",
+  "bf_emma",
+  1.05,
+  "Thirty-eight. Dextrose, now."
+ ],
+ "p1": [
+  "P1",
+  "am_adam",
+  1.0,
+  "Why is everyone staring at me?"
+ ],
+ "n5": [
+  "NURSE2",
+  "af_sky",
+  1.15,
+  "Bed two! Sats eighty-four!"
+ ],
+ "p2": [
+  "P2",
+  "af_sarah",
+  1.18,
+  "And honestly, the food here is terrible."
+ ],
+ "i3": [
+  "INTERN",
+  "am_liam",
+  1.2,
+  "Eighty-four?! Oxygen! Call the ICU!"
+ ],
+ "n6": [
+  "NURSE2",
+  "af_sky",
+  1.0,
+  "We are the ICU."
+ ],
+ "n7": [
+  "NURSE",
+  "bf_emma",
+  1.05,
+  "Look at the wave. Cold fingers. Warm the hand, move the probe."
+ ],
+ "n8": [
+  "NURSE2",
+  "af_sky",
+  1.1,
+  "Bed three... oh no. Not him again."
+ ],
+ "p3": [
+  "P3",
+  "hm_omega",
+  0.95,
+  "Ohhh... my stomach..."
+ ],
+ "i4": [
+  "INTERN",
+  "am_liam",
+  1.12,
+  "Confused, belly pain. C T brai-"
+ ],
+ "i5": [
+  "INTERN",
+  "am_liam",
+  1.0,
+  "Bladder scan."
+ ],
+ "p4": [
+  "P3",
+  "hm_omega",
+  0.95,
+  "Ahhh... finally."
+ ],
+ "i6": [
+  "INTERN",
+  "am_liam",
+  1.0,
+  "Well... at least now it's qui-"
+ ],
+ "n9": [
+  "NURSE",
+  "bf_emma",
+  1.05,
+  "Don't you dare."
+ ],
+ "z1": [
+  "NARR",
+  "af_heart",
+  1.08,
+  "Never say the Q word. Check the boring stuff first. Sugar. Pleth. Bladder."
+ ]
+}
