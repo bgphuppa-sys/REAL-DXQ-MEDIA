@@ -1,0 +1,11 @@
+{"mo1": ["MUM", "af_sarah", 1.15, "It's coming! It's coming right now!"],
+ "m1": ["MED", "am_michael", 1.2, "This is the medicine ward! She's pregnant! Surgery, it's an abdomen!"],
+ "s1": ["SURG", "bm_george", 1.08, "Abdomen's... very pregnant. Not surgical. Call obstetrics!"],
+ "ob1": ["OB", "af_bella", 1.15, "Obstetrics here. I'm in theatre. Give me ten minutes!"],
+ "m2": ["MED", "am_michael", 1.22, "Ten minutes?! Push her to the labour room!"],
+ "mo2": ["MUM", "af_sarah", 1.15, "I can't hold it! I need to push!"],
+ "i1": ["INTERN", "am_liam", 1.0, "Umm... has anyone actually looked?"],
+ "q1": ["NARR", "af_heart", 1.08, "The head is crowning. What do you do? A, B, or C?"],
+ "a1": ["NARR", "af_heart", 1.1, "C. Don't pull. Support the head, let her push, and call obstetrics and the neonatal team."],
+ "m3": ["MED", "am_michael", 1.12, "Okay... so is she a medicine patient, or paeds now?"],
+ "n1": ["NARR", "af_heart", 1.1, "Don't pull. Support the head. Keep baby warm, skin to skin. Oxytocin after delivery, per protocol."]}
