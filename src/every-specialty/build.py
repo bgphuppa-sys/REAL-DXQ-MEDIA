@@ -242,7 +242,7 @@ def setcam(loc, aim, lens):
     CAM.location = Vector(loc); AIM.location = Vector(aim); cd.lens = lens
 def cam_for(shot):
     if shot == "mon": setcam((1.12, 2.1, 2.02), (1.02, 3.0, 2.02), 30); return
-    if shot == "feet": setcam((0.7, -0.05, 1.5), (-0.02, 0.85, 0.98), 34); return
+    if shot == "feet": setcam((0.5, 0.12, 1.42), (0.0, 0.98, 0.9), 30); return
     if shot == "chart":
         h = headpos("NURSE"); setcam((h.x + 0.02, h.y - 1.05, 1.32), (h.x, h.y, 1.27), 40); return
     if shot == "bag": setcam((1.25, 2.2, 0.88), (0.56, 2.95, 0.66), 34); return
