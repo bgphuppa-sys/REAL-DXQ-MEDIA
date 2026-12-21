@@ -1,0 +1,56 @@
+{
+"n1": [
+"NURSE",
+"af_bella",
+1.1,
+"B P is two twenty over one thirty!"
+],
+"c1": [
+"CARD",
+"am_michael",
+1.12,
+"I V labetalol. Now!"
+],
+"u1": [
+"NEURO",
+"bm_george",
+1.1,
+"Don't you dare drop it. Is it a stroke?"
+],
+"m1": [
+"MED",
+"am_liam",
+1.1,
+"Let's repeat it in fifteen minutes."
+],
+"o1": [
+"ORTHO",
+"am_fenrir",
+1.05,
+"The cuff's too tight, bro."
+],
+"p1": [
+"PSY",
+"bm_lewis",
+1.05,
+"White coat. He's scared of us."
+],
+"pt": [
+"PAT",
+"am_adam",
+1.0,
+"I skipped my pills. And had four coffees."
+],
+"x1": [
+"ER",
+"af_nova",
+1.15,
+"Headache? Chest pain? Confusion? Kidneys fine?"
+],
+"x2": [
+"ER",
+"af_nova",
+1.1,
+"Then it's urgency, not emergency. Oral meds. Bring it down slowly."
+]
+}

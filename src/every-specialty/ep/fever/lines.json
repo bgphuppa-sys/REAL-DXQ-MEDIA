@@ -1,0 +1,56 @@
+{
+"n1": [
+"NURSE",
+"af_bella",
+1.1,
+"Post-op day three. Fever, thirty-nine!"
+],
+"s1": [
+"SURG",
+"am_eric",
+1.1,
+"Atelectasis. Incentive spirometer."
+],
+"m1": [
+"MED",
+"am_liam",
+1.2,
+"Cultures! Chest X-ray! Urine! Everything!"
+],
+"i1": [
+"ID",
+"bf_isabella",
+1.0,
+"Put. The meropenem. Down."
+],
+"o1": [
+"ORTHO",
+"am_fenrir",
+1.05,
+"Ice pack, bro."
+],
+"p1": [
+"PSY",
+"bm_lewis",
+1.0,
+"Is that a fever? Or is he in love?"
+],
+"pt": [
+"PAT",
+"am_adam",
+1.0,
+"Doctor... my urine tube hurts."
+],
+"i2": [
+"ID",
+"bf_isabella",
+1.08,
+"Urine infection, from the catheter. Day three is water, not wind."
+],
+"i3": [
+"ID",
+"bf_isabella",
+1.1,
+"And atelectasis doesn't actually cause fever."
+]
+}

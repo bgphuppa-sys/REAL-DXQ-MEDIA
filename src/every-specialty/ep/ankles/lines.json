@@ -1,0 +1,56 @@
+{
+"n1": [
+"NURSE",
+"af_bella",
+1.1,
+"Both his ankles are swollen!"
+],
+"c1": [
+"CARD",
+"am_michael",
+1.12,
+"Heart failure. Get an echo."
+],
+"k1": [
+"NEPH",
+"am_onyx",
+1.12,
+"Nephrotic. Check urine protein."
+],
+"g1": [
+"GASTRO",
+"am_echo",
+1.12,
+"It's the liver. Check albumin."
+],
+"e1": [
+"ENDO",
+"af_sarah",
+1.1,
+"Myxoedema. Send a T S H."
+],
+"o1": [
+"ORTHO",
+"am_fenrir",
+1.0,
+"Bro. It's leg day."
+],
+"pt": [
+"PAT",
+"am_adam",
+1.0,
+"It started with my new B P tablet."
+],
+"n2": [
+"NURSE",
+"af_bella",
+1.08,
+"Amlodipine. Ten milligrams."
+],
+"n3": [
+"NURSE",
+"af_bella",
+1.08,
+"Nobody read the drug chart."
+]
+}

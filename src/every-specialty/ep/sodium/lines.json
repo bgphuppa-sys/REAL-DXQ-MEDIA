@@ -1,0 +1,62 @@
+{
+"n1": [
+"NURSE",
+"af_bella",
+1.1,
+"Sodium's one eighteen!"
+],
+"m1": [
+"MED",
+"am_liam",
+1.15,
+"Three percent saline. Push it!"
+],
+"e1": [
+"ENDO",
+"af_sarah",
+1.1,
+"Wait. Check cortisol and T S H."
+],
+"k1": [
+"NEPH",
+"am_onyx",
+1.2,
+"Urine osmolality. Urine sodium. Serum osmolality."
+],
+"o1": [
+"ORTHO",
+"am_fenrir",
+1.05,
+"Just salt his food, bro."
+],
+"p1": [
+"PSY",
+"bm_lewis",
+1.05,
+"How much water does he drink?"
+],
+"pt": [
+"PAT",
+"am_adam",
+1.0,
+"Six litres a day. For my skin."
+],
+"p2": [
+"PSY",
+"bm_lewis",
+1.0,
+"Psychogenic polydipsia."
+],
+"x1": [
+"ER",
+"af_nova",
+1.12,
+"Is he seizing? No? Then go slow."
+],
+"x2": [
+"ER",
+"af_nova",
+1.12,
+"Too fast, and you fry his pons."
+]
+}

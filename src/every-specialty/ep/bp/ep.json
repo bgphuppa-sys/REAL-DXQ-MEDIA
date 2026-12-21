@@ -1,0 +1,19 @@
+{"title":["BP 220/130"," · EVERY SPECIALTY'S FIRST MOVE"],
+ "cast":{"NURSE":"N","CARD":-6.2,"NEURO2":-4.0,"MED":4.2,"ORTHO":6.4,"PSY":-8.4,"ER":-1.9},
+ "props":["coffee","cuff"],
+ "seq":[
+  {"k":"n1","shot":"mon"},
+  {"k":"c1","shot":"CARD","pose":"point"},
+  {"k":"u1","shot":"NEURO2","pose":"raise"},
+  {"k":"m1","shot":"MED","pose":"idle"},
+  {"k":"o1","shot":"ORTHO","pose":"flex"},
+  {"k":"p1","shot":"PSY","pose":"shrug"},
+  {"k":"pt","shot":"PAT","pose":"idle"},
+  {"k":"x1","shot":"ER","pose":"raise"},
+  {"k":"x2","shot":"ER","pose":"point"},
+  {"react":"CARD","v":"x","pose":"idle","dur":0.6},
+  {"card":{"title":"THE ACTUAL ANSWER","rows":[["END-ORGAN DAMAGE?","EMERGENCY: IV"],["1st HOUR","LOWER MAP BY ≤25%"],["NO DAMAGE?","URGENCY: ORAL, SLOW"],["AND","USE THE RIGHT CUFF SIZE"]]},"dur":3.4},
+  {"cta":"TAG THE ONE WHO'D CRASH THE BP","shot":"CARD","v":"x","pose":"idle","dur":2.2}
+ ],
+ "words":{"220":1,"130":1,"labetalol":1,"stroke":1,"coffees":1,"urgency":1,"emergency":1,"slowly":1,"cuff's":1}
+}

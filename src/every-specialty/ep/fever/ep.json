@@ -1,0 +1,19 @@
+{"title":["POST-OP DAY 3 · FEVER 39"," · EVERY SPECIALTY'S FIRST MOVE"],
+ "cast":{"NURSE":"N","SURG":-6.2,"MED":-4.0,"ID":4.2,"ORTHO":6.4,"PSY":-8.4},
+ "props":["bag"],
+ "seq":[
+  {"k":"n1","shot":"mon"},
+  {"k":"s1","shot":"SURG","pose":"cross"},
+  {"k":"m1","shot":"MED","pose":"shrug"},
+  {"k":"i1","shot":"ID","pose":"raise"},
+  {"k":"o1","shot":"ORTHO","pose":"flex"},
+  {"k":"p1","shot":"PSY","pose":"shrug"},
+  {"k":"pt","shot":"PAT","pose":"idle"},
+  {"k":"i2","shot":"ID","pose":"point","insert":["bag",0.0,1.3]},
+  {"k":"i3","shot":"ID","pose":"cross","v2":"s"},
+  {"react":"SURG","v":"x","pose":"idle","dur":0.6},
+  {"card":{"title":"POST-OP FEVER: THE 5 W's","rows":[["WIND · DAY 1-2","PNEUMONIA, ASPIRATION"],["WATER · DAY 3-5","UTI (CATHETER!)"],["WOUND · DAY 5-7","SURGICAL SITE"],["WALKING · DAY 5+","DVT / PE"],["WONDER DRUGS","ANY DAY"]],"foot":"Atelectasis alone isn't proven to cause fever: find the real source."},"dur":3.8},
+  {"cta":"TAG THE ONE WHO'D START MEROPENEM","shot":"MED","v":"x","pose":"idle","dur":2.2}
+ ],
+ "words":{"39":1,"atelectasis":1,"meropenem":1,"everything":1,"love":1,"catheter":1,"water":1,"fever":1,"hurts":1}
+}

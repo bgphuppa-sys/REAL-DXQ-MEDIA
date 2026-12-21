@@ -1,0 +1,20 @@
+{"title":["SODIUM 118"," · EVERY SPECIALTY'S FIRST MOVE"],
+ "cast":{"NURSE":"N","MED":-6.2,"ENDO":-4.0,"NEPH":4.2,"ORTHO":6.4,"PSY":-8.4,"ER":-1.9},
+ "props":["water"],
+ "seq":[
+  {"k":"n1","shot":"mon"},
+  {"k":"m1","shot":"MED","pose":"point"},
+  {"k":"e1","shot":"ENDO","pose":"raise"},
+  {"k":"k1","shot":"NEPH","pose":"cross"},
+  {"k":"o1","shot":"ORTHO","pose":"flex"},
+  {"k":"p1","shot":"PSY","pose":"shrug"},
+  {"k":"pt","shot":"PAT","pose":"idle"},
+  {"react":"MED","v":"x","pose":"idle","dur":0.55},
+  {"k":"p2","shot":"PSY","pose":"cross","v":"s","sfx":"ding"},
+  {"k":"x1","shot":"ER","pose":"raise"},
+  {"k":"x2","shot":"ER","pose":"point"},
+  {"card":{"title":"THE ACTUAL ANSWER","rows":[["SEIZING OR COMA?","3% SALINE BOLUS"],["NO SEVERE SYMPTOMS?","GO SLOW"],["MAX RISE","~8-10 mmol/L IN 24 h"],["TOO FAST?","OSMOTIC DEMYELINATION"]]},"dur":3.4},
+  {"cta":"TAG THE ONE WHO'D PUSH THE SALINE","shot":"MED","v":"x","pose":"idle","dur":2.2}
+ ],
+ "words":{"118":1,"saline":1,"polydipsia":1,"slow":1,"pons":1,"water":1,"cortisol":1,"salt":1}
+}

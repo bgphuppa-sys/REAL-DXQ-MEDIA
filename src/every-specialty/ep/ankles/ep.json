@@ -1,0 +1,19 @@
+{"title":["BOTH ANKLES SWOLLEN"," · EVERY SPECIALTY'S DIAGNOSIS"],
+ "cast":{"NURSE":"N","CARD":-6.2,"NEPH":-4.0,"GASTRO":4.2,"ENDO":6.4,"ORTHO":-8.4},
+ "props":["feet","chart"],
+ "seq":[
+  {"k":"n1","shot":"feet"},
+  {"k":"c1","shot":"CARD","pose":"point"},
+  {"k":"k1","shot":"NEPH","pose":"cross"},
+  {"k":"g1","shot":"GASTRO","pose":"raise"},
+  {"k":"e1","shot":"ENDO","pose":"point"},
+  {"k":"o1","shot":"ORTHO","pose":"flex"},
+  {"k":"pt","shot":"PAT","pose":"idle"},
+  {"k":"n2","shot":"chart","sfx":"scratch"},
+  {"k":"n3","shot":"NURSE","pose":"chart","v2":"s"},
+  {"grid":["CARD","NEPH","GASTRO","ENDO","ORTHO","PAT"],"dur":1.3},
+  {"card":{"title":"THE ACTUAL ANSWER","rows":[["FIRST","READ THE DRUG CHART"],["AMLODIPINE OEDEMA","DOSE-RELATED"],["DIURETICS?","BARELY HELP"],["FIX","↓ DOSE, OR ADD ACEi/ARB"]]},"dur":3.4},
+  {"cta":"TAG THE ONE WHO'D ORDER AN ECHO FIRST","shot":"CARD","v":"x","pose":"idle","dur":2.2}
+ ],
+ "words":{"swollen":1,"echo":1,"protein":1,"albumin":1,"tsh":1,"leg":1,"tablet":1,"amlodipine":1,"drug":1,"chart":1}
+}
