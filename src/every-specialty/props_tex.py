@@ -76,4 +76,31 @@ d.text((150, 60), "WASH", font=f(40), fill=(30, 30, 40), anchor="mm"); d.text((1
 for i in range(5): d.rectangle((95 + i * 22, 170 - (i % 2) * 20, 112 + i * 22, 260), fill=(240, 190, 150))
 d.rectangle((95, 240, 205, 330), fill=(240, 190, 150)); d.text((150, 380), "20 SEC", font=f(30), fill=(200, 40, 40), anchor="mm")
 im.save(f"{OUT}/poster.png")
+# New Year's Eve: monitor, whiteboard, night window, banner, phone roster
+monitor("ny", None, 84, 98, "126/80")
+board("ny", [("31 DEC - NIGHT", Rd), ("Medicine: busy", B), ("Surgery: ready", B), ("Intern: YOU", Rd), ("Party: cancelled", Gn)])
+rr = random.Random(7)
+im = Image.new("RGB", (400, 300)); d = ImageDraw.Draw(im)
+for yy in range(300): d.line((0, yy, 400, yy), fill=(int(8 + yy * 0.08), int(10 + yy * 0.08), int(38 + yy * 0.16)))
+for cx, cy, col in ((90, 80, (255, 90, 140)), (250, 60, (255, 215, 70)), (330, 130, (90, 230, 255)), (170, 140, (130, 255, 140))):
+    for k in range(18):
+        a = k / 18 * 6.283; r = rr.randint(34, 52)
+        for t in (0.55, 0.75, 1.0):
+            x, y = cx + math.cos(a) * r * t, cy + math.sin(a) * r * t; d.ellipse((x - 2.5, y - 2.5, x + 2.5, y + 2.5), fill=col)
+x = 0
+while x < 400:
+    w = rr.randint(40, 80); h = rr.randint(60, 140); d.rectangle((x, 300 - h, x + w, 300), fill=(18, 20, 34))
+    for wy in range(300 - h + 10, 290, 22):
+        for wx in range(x + 8, x + w - 8, 16):
+            if rr.random() < 0.55: d.rectangle((wx, wy, wx + 7, wy + 10), fill=(255, 208, 110))
+    x += w + 4
+im.save(f"{OUT}/window_ny.png")
+im = Image.new("RGB", (900, 150), (38, 24, 82)); d = ImageDraw.Draw(im)
+d.rectangle((6, 6, 893, 143), outline=(255, 214, 60), width=8); d.text((450, 77), "HAPPY NEW YEAR", font=f(48), fill=(255, 214, 60), anchor="mm")
+im.save(f"{OUT}/banner.png")
+im = Image.new("RGB", (240, 430), (245, 247, 250)); d = ImageDraw.Draw(im)
+d.rectangle((0, 0, 240, 60), fill=(40, 90, 160)); d.text((120, 32), "ROSTER", font=f(22), fill=Wt, anchor="mm")
+d.text((120, 130), "31 DEC", font=f(30), fill=(20, 20, 30), anchor="mm"); d.text((120, 185), "NIGHT", font=f(30), fill=(20, 20, 30), anchor="mm")
+d.rectangle((20, 240, 220, 340), fill=(226, 30, 40)); d.text((120, 292), "YOU", font=f(50), fill=Wt, anchor="mm")
+im.save(f"{OUT}/phone.png")
 print("props ok")

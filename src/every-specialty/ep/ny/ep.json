@@ -1,0 +1,102 @@
+{
+ "title": [
+  "31ST NIGHT DUTY",
+  " \u00b7 EVERY DEPARTMENT REACTS"
+ ],
+ "night": true,
+ "hats": [
+  "ORTHO",
+  "ER"
+ ],
+ "cast": {
+  "INTERN": -2.3,
+  "MED": -7.0,
+  "SURG": -4.4,
+  "ORTHO": 2.6,
+  "ER": 4.7,
+  "DERM": 7.1,
+  "PSY": -9.4
+ },
+ "props": [
+  "phone",
+  "spf"
+ ],
+ "seq": [
+  {
+   "k": "h1",
+   "shot": "INTERN",
+   "pose": "phone",
+   "v": "c",
+   "hook": true,
+   "open": "x"
+  },
+  {
+   "k": "m1",
+   "shot": "MED",
+   "pose": "cross"
+  },
+  {
+   "k": "s1",
+   "shot": "SURG",
+   "pose": "point"
+  },
+  {
+   "k": "o1",
+   "shot": "ORTHO",
+   "pose": "flex",
+   "v2": "s"
+  },
+  {
+   "k": "p1",
+   "shot": "PSY",
+   "pose": "hold"
+  },
+  {
+   "k": "e1",
+   "shot": "ER",
+   "pose": "raise"
+  },
+  {
+   "k": "d1",
+   "shot": "DERM",
+   "pose": "shrug",
+   "sfx": "ding"
+  },
+  {
+   "k": "pt",
+   "shot": "PAT",
+   "pose": "idle",
+   "clock": "11:59 PM \u00b7 31 DEC"
+  },
+  {
+   "react": "INTERN",
+   "pose": "phone",
+   "v": "x",
+   "dur": 1.1
+  },
+  {
+   "cta": "SEND THIS TO WHOEVER|GOT THE 31ST",
+   "sub": "HAPPY NEW YEAR, NIGHT DUTY SQUAD",
+   "shot": "INTERN",
+   "v": "s",
+   "pose": "phone",
+   "dur": 2.6
+  }
+ ],
+ "words": {
+  "31": 1,
+  "thirty": 1,
+  "me": 1,
+  "diwali": 1,
+  "christmas": 1,
+  "bikes": 1,
+  "fireworks": 1,
+  "fractures": 1,
+  "feel": 1,
+  "calling": 1,
+  "night": 1,
+  "duty": 1,
+  "cough": 1,
+  "2019": 1
+ }
+}

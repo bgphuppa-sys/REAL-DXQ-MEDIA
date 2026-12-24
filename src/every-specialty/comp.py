@@ -91,6 +91,16 @@ def card(im, c, tl, dur):
     if c.get("foot") and tl > 0.3 + n * 0.32:
         d.text((WD / 2, y0 + h - 50), c["foot"], font=BOLD(27), fill=(255, 220, 120), anchor="mm")
     d.text((WD / 2, 1640), "Educational skit · not medical advice · AI voices", font=BOLD(26), fill=(210, 215, 225), anchor="mm")
+def fireworks(d, tl):
+    for i, (cx, cy, col, t0) in enumerate(((200, 520, (255, 90, 140), 0.0), (870, 640, (255, 215, 70), 0.4), (300, 860, (90, 230, 255), 0.9), (850, 420, (130, 255, 140), 1.35))):
+        a = tl - t0
+        if not 0 <= a < 1.0: continue
+        r = 190 * (1 - (1 - a) ** 3); sz = 9 * (1 - a) + 2
+        for k in range(20):
+            ang = k / 20 * 6.283
+            for q in (0.65, 1.0):
+                x = cx + math.cos(ang) * r * q; y = cy + math.sin(ang) * r * q + 90 * a * a
+                d.rectangle((x - sz, y - sz, x + sz, y + sz), fill=col)
 # ---------- frame ----------
 _bgcache = {}
 def last_plate(si):
@@ -110,11 +120,21 @@ def frame(t):
             v = s["v"]
             if t < s["vo_end"]:
                 e = ENV[s["k"]]; i = int(tl * 15)
-                if i < len(e) and e[i] > 0.22: v = "o"
+                if i < len(e) and e[i] > 0.22: v = s.get("open") or "o"
             elif s.get("v2"): v = s["v2"]
+            if s.get("hook") and tl < 0.4: v = s.get("open") or v
             nm = f"{s['shot']}_{s['pose']}_{v}"
         im = zoomed(still(nm), 1.0 + 0.05 * p + punch)
-        ins = nm.endswith('_-_c'); d = ImageDraw.Draw(im); topbar(d); chip(d, s["who"], 1390 if ins else 1010); caption(d, s["k"], tl, 1515 if ins else 1135)
+        ins = nm.endswith('_-_c'); d = ImageDraw.Draw(im)
+        if s.get("hook"):
+            d.rectangle((0, 200, WD, 424), fill=YEL); d.line((0, 200, WD, 200), fill=INK, width=6); d.line((0, 424, WD, 424), fill=INK, width=6)
+            d.text((WD / 2, 262), "POV: THE 31ST NIGHT", font=BLACK(84), fill=INK, anchor="mm"); d.text((WD / 2, 360), "ROSTER JUST DROPPED", font=BLACK(84), fill=RED, anchor="mm")
+        else: topbar(d)
+        if s.get("clock"):
+            f = BLACK(64); w = d.textlength(s["clock"], font=f) + 70
+            d.rounded_rectangle((WD / 2 - w / 2, 1300, WD / 2 + w / 2, 1400), 18, fill=(12, 6, 8), outline=RED, width=6)
+            d.text((WD / 2, 1350), s["clock"], font=f, fill=(255, 70, 70), anchor="mm")
+        chip(d, s["who"], 1390 if ins else 1010); caption(d, s["k"], tl, 1515 if ins else 1135)
         return im
     if s["type"] == "react":
         sh = 16 * max(0, 1 - tl / 0.35)
@@ -140,11 +160,12 @@ def frame(t):
         for y in range(900, HT): od.line((0, y, WD, y), fill=int(min(200, (y - 900) * 0.5)))
         im = Image.composite(Image.new("RGB", (WD, HT), (0, 0, 0)), im, ov); d = ImageDraw.Draw(im); topbar(d)
         words = s["text"].split(); mid = (len(words) + 1) // 2
-        l1, l2 = " ".join(words[:mid]), " ".join(words[mid:]); a = min(1, tl / 0.15)
+        l1, l2 = s["text"].split("|") if "|" in s["text"] else (" ".join(words[:mid]), " ".join(words[mid:])); a = min(1, tl / 0.15)
         f = BLACK(92)
         while max(d.textlength(l1, font=f), d.textlength(l2, font=f)) > 990: f = BLACK(f.size - 4)
         stroke_text(d, (WD / 2, 1110 + (1 - a) * 30), l1, f, WHITE, 11); stroke_text(d, (WD / 2, 1110 + f.size * 1.08 + (1 - a) * 30), l2, f, YEL, 11)
-        if tl > 0.45: stroke_text(d, (WD / 2, 1420), "SAVE THIS FOR YOUR NEXT SHIFT", BLACK(46), WHITE, 7)
+        if tl > 0.45: stroke_text(d, (WD / 2, 1420), s.get("sub") or "SAVE THIS FOR YOUR NEXT SHIFT", BLACK(46), WHITE, 7)
+        if cfg.get("night"): fireworks(d, tl)
         return im
 def main():
     if PREV:

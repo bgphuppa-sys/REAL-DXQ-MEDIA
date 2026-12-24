@@ -67,7 +67,8 @@ def door(x, lab, col):
 door(-9.6, "OT", "#46e08a"); door(9.6, "WARD 7", "#4fd8eb")
 # whiteboard, window, poster, crash cart, second bed + curtain, sink
 box("BoardF", (1.75, 0.06, 1.15), (-6.2, 3.27, 2.15), M_PL); plane("Board", (1.62, 1.02), (-6.2, 3.235, 2.15), img_mat("BoardM", f"{W}/tex/board_{EP}.png", 0.35))
-box("WinF", (1.9, 0.08, 1.5), (-3.8, 3.27, 2.25), mat("WinFr", srgb("#f0f2f2"), 0.5)); plane("Win", (1.72, 1.32), (-3.8, 3.225, 2.25), img_mat("WinM", f"{W}/tex/window.png", 1.2))
+box("WinF", (1.9, 0.08, 1.5), (-3.8, 3.27, 2.25), mat("WinFr", srgb("#f0f2f2"), 0.5)); NIGHT = CFG.get("night")
+plane("Win", (1.72, 1.32), (-3.8, 3.225, 2.25), img_mat("WinM", f"{W}/tex/window_ny.png" if NIGHT else f"{W}/tex/window.png", 1.2))
 box("WinX", (0.06, 0.06, 1.32), (-3.8, 3.2, 2.25), mat("WinFr2", srgb("#f0f2f2"), 0.5), bevel=0)
 plane("Poster", (0.62, 0.86), (3.4, 3.285, 2.25), img_mat("PosterM", f"{W}/tex/poster.png", 0.3))
 box("CrashCart", (0.75, 0.5, 1.0), (4.9, 3.0, 0.5), mat("Crash", srgb("#d63a3a"), 0.5)); box("Defib", (0.5, 0.35, 0.25), (4.9, 3.0, 1.13), M_DK)
@@ -158,13 +159,15 @@ ROLES = {
  "MED": dict(skin="#c48c64", top="#6ea8ff", pants="#3a4f7a", hair="#2a1c14", coat="#f4f6f8", tie="#2a4a8a"),
  "CARD": dict(skin="#dea882", top="#f2f2f2", pants="#2c3440", hair="#5a3a22", coat="#f7f7f7", tie="#c8102e"),
  "NEPH": dict(skin="#b07856", top="#5b2f8f", pants="#5b2f8f", hair="#2a1a12", label="NEPH", lcol="#d9c8ff"),
- "PSY": dict(skin="#784e36", top="#8a5a34", pants="#3e2c20", hair="#1a120c"),
+ "PSY": dict(skin="#ac7a58", top="#c98a4e", pants="#6a4c34", hair="#1a120c"),
  "ORTHO": dict(skin="#966446", top="#1d2f6b", pants="#1d2f6b", hair="#1a120c", cap="#2d6be0", wscale=1.18, label="ORTHO"),
  "ER": dict(skin="#c68c62", top="#1f6b46", pants="#1f6b46", hair="#2a1c14", label="ER"),
  "ENDO": dict(skin="#e8ba96", top="#c2457a", pants="#c2457a", hair="#3a2416", hscale=0.95, label="ENDO", lcol="#ffe0ec"),
  "NEURO2": dict(skin="#e2b692", top="#7a2236", pants="#7a2236", hair="#b8b8c0", label="NEURO", lcol="#ffd9df"),
  "SURG": dict(skin="#d6a478", top="#3d8f8a", pants="#3d8f8a", hair="#2a1c14", cap="#8a2b3a", label="SURG", lcol="#e8fff8"),
  "ID": dict(skin="#a06a4c", top="#d9822b", pants="#d9822b", hair="#140e0a", hscale=0.95, label="ID", lcol="#fff2c8"),
+ "INTERN": dict(skin="#cd966e", top="#7fc4ff", pants="#3a4f7a", hair="#1a120c", hscale=0.96, coat="#f4f6f8", label="INTERN", lcol="#ffd24a"),
+ "DERM": dict(skin="#f0c8aa", top="#b58ad8", pants="#b58ad8", hair="#3a2416", hscale=0.97, label="DERM", lcol="#fff0ff"),
  "GASTRO": dict(skin="#cc966c", top="#6b7a2a", pants="#6b7a2a", hair="#3a2a1a", label="GI", lcol="#f4ffc8"),
 }
 SPOT_Y = 0.25
@@ -175,7 +178,7 @@ for n, x in CFG["cast"].items():
 character("PAT", "#aa7656", "#a9cbe8", "#a9cbe8", "#3a3a3a", parent=BED, loc=(0, 0.45, 0.76), seated=True)
 CH["PAT"]["root"].rotation_euler = Euler((math.radians(-34), 0, 0))
 for n in CFG["cast"]:
-    if n in ("MED", "CARD", "NEURO2", "ER"): steth(n)
+    if n in ("MED", "CARD", "NEURO2", "ER") and not (NIGHT and n == "ER"): steth(n)
     if n == "NURSE": box("NURSE_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["NURSE_hair"], CH["NURSE"]["head"], 0.06)
     if n in ("ENDO", "ID"): box(n + "_tail", (0.16, 0.16, 0.42), (0, 0.32, 0.25), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
     if n == "SURG": box("SURG_mask", (0.44, 0.04, 0.12), (0, -0.2, -0.02), mat("Mask", srgb("#9fd3e8"), 0.8), CH[n]["head"], 0.01)
@@ -215,10 +218,42 @@ for x in (-8, -4, 0, 4, 8): area(f"Ceil{x}", (x, 0.8, 4.4), 380, (1.0, 0.96, 0.9
 area("Fill", (0, -9, 3.0), 900, (0.9, 0.95, 1.0), 16, (math.radians(75), 0, 0))
 area("Rim", (0, 3.0, 3.9), 260, (0.75, 0.95, 1.0), 12, (math.radians(-60), 0, 0))
 
+# ---------- New Year's Eve dressing ----------
+if NIGHT:
+    w.node_tree.nodes["Background"].inputs["Color"].default_value = (*srgb("#5a6aa0"), 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.26
+    for o_ in sc.collection.objects:
+        if o_.type == "LIGHT":
+            o_.data.energy *= 0.4
+            if o_.name.startswith("Ceil"): o_.data.color = (1.0, 0.86, 0.68)
+            if o_.name.startswith("Rim"): o_.data.color = (0.45, 0.55, 1.0); o_.data.energy *= 2.0
+    cols = ["#ff5a8a", "#ffd24a", "#4fd8eb", "#7dff8a", "#b58aff"]
+    bm = [mat(f"Fairy{i}", srgb(c_), 0.4, em=srgb(c_), ems=9) for i, c_ in enumerate(cols)]
+    wire = mat("Wire", (0.02, 0.02, 0.02), 0.6); i = 0
+    for zz, amp in ((2.78, 0.16), (3.55, 0.2)):
+        x_ = -11.0
+        while x_ < 11.0:
+            z_ = zz - amp * abs(math.sin(x_ * 1.6))
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=(x_, 3.22, z_), segments=10, ring_count=6)
+            bpy.context.active_object.data.materials.append(bm[i % 5]); x_ += 0.22; i += 1
+    for bx in (-8.2, -1.8, 0.9, 5.6):
+        plane("Banner", (1.5, 0.25), (bx, 3.2, 3.02), img_mat(f"Ban{bx}", f"{W}/tex/banner.png", 0.8))
+for n in CFG.get("hats", []):
+    bpy.ops.mesh.primitive_cone_add(radius1=0.15, depth=0.34, vertices=20, location=(0.12, -0.02, 0.78))
+    hat = bpy.context.active_object; hat.data.materials.append(mat(n + "_hat", srgb("#ff3d7f"), 0.4, em=srgb("#ff3d7f"), ems=0.3)); hat.parent = CH[n]["head"]; hat.rotation_euler = (0, math.radians(14), 0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.055, location=(0.17, -0.02, 0.96))
+    pom = bpy.context.active_object; pom.data.materials.append(mat(n + "_pom", srgb("#ffd24a"), 0.4, em=srgb("#ffd24a"), ems=1.0)); pom.parent = CH[n]["head"]
+if "phone" in CFG["props"]:
+    ir = CH["INTERN"]["root"]; pz = 0.92 * 0.96 + 0.3
+    box("Phone", (0.24, 0.035, 0.42), (0, -0.5, pz), M_K, ir, 0.015)
+    plane("PhoneScr", (0.215, 0.385), (0, -0.52, pz), img_mat("PhoneM", f"{W}/tex/phone.png", 1.1), parent=ir)
+if "spf" in CFG["props"]:
+    cyl("SPF", 0.07, 0.3, (0, -0.06, -0.72), mat("SpfM", srgb("#ffe27a"), 0.3), CH["DERM"]["arms"]["R"])
+    text("SpfL", "SPF", (0, -0.133, -0.72), 0.05, mat("SpfT", (0.05, 0.05, 0.05), 0.5), parent=CH["DERM"]["arms"]["R"])
+
 # ---------- poses ----------
 POSE = {"idle": ((0, -6, 0), (0, 6, 0)), "point": ((0, -6, 0), (-72, -22, 0)), "raise": ((0, -6, 0), (-168, -8, 0)),
         "cross": ((-72, 0, -62), (-72, 0, 62)), "shrug": ((-40, -48, 0), (-40, 48, 0)), "flex": ((0, -150, 0), (0, 150, 0)),
-        "chin": ((-72, 0, -62), (-147, 75, 0)), "hold": ((0, -6, 0), (-50, -35, 0)), "chart": ((-62, -10, 0), (-62, 10, 0))}
+        "chin": ((-72, 0, -62), (-147, 75, 0)), "hold": ((0, -6, 0), (-50, -35, 0)), "chart": ((-62, -10, 0), (-62, 10, 0)), "phone": ((-58, 0, -30), (-58, 0, 30))}
 def pose(n, p):
     for side, rv in zip(("L", "R"), POSE[p]): CH[n]["arms"][side].rotation_euler = Euler(tuple(math.radians(v) for v in rv))
 def faceset(n, v):
@@ -230,7 +265,8 @@ NEUTRAL = {"NURSE": "idle", "PAT": "idle", "PSY": "idle"}
 def reset():
     for n in CH: pose(n, "idle"); faceset(n, "c")
     if "chart" in CFG["props"]: pose("NURSE", "chart")
-    else: pose("NURSE", "point")
+    if "phone" in CFG["props"]: pose("INTERN", "phone")
+    elif "NURSE" in CH: pose("NURSE", "point")
 
 # ---------- cameras ----------
 cd = bpy.data.cameras.new("Cam"); cd.sensor_fit = "HORIZONTAL"; cd.sensor_width = 36; cd.clip_start = 0.05
@@ -258,6 +294,7 @@ for e in CFG["seq"]:
         if s in CH: need |= {(s, p, v), (s, p, "o")}
         else: need.add((s, "-", "c"))
         if e.get("v2"): need.add((s, p, e["v2"]))
+        if e.get("open"): need.add((s, p, e["open"]))
         if e.get("insert"): need.add((e["insert"][0], "-", "c"))
     if "react" in e: need.add((e["react"], e.get("pose", "idle"), e["v"]))
     if "cta" in e: need.add((e["shot"], e.get("pose", "idle"), e["v"]))

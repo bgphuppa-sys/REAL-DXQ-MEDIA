@@ -16,7 +16,7 @@ ort = (150, 100, 70); stub = [(x, y, (110, 75, 55)) for x in range(4, 12) for y 
 save("ORTHO_s", face(ort, "n", "smile", "thick", stub))
 four("CARD", (222, 172, 130), "n", "smirk", "smug", [(4, 2, K), (5, 2, K), (6, 2, K)])
 four("NEPH", (176, 120, 86), "n", "flat", "smug", [(x, 10, (40, 28, 22)) for x in range(4, 12)] + [(4, 11, (40, 28, 22)), (11, 11, (40, 28, 22))])
-four("PSY", (120, 78, 54), "shy", "smile", "n", GL())
+four("PSY", (172, 122, 88), "shy", "smile", "n", GL())
 four("ER", (198, 140, 98), "n", "flat", "thick", [])
 four("ENDO", (232, 186, 150), "n", "smile", "up", LASH + [(2, 9, BL), (13, 9, BL)])
 four("NEURO2", (226, 182, 146), "n", "flat", "thick", GL((60, 60, 70)))
@@ -27,3 +27,8 @@ four("PAT", pat, "n", "wobble", "worry", pst, s=face(pat, "closed", "smile", "n"
 nu = (168, 113, 79); lash = [(3, 5, K), (12, 5, K)]
 four("NURSE", nu, "n", "flat", "n", lash)
 print("spec faces ok")
+# New Year's Eve episode: intern + dermatology
+inn = (205, 150, 110); ib = [(x, 8, BAG) for x in (4, 5, 10, 11)]; TEAR = (90, 180, 255)
+four("INTERN", inn, "n", "wobble", "worry", ib, s=face(inn, "closed", "wobble", "worry", ib + [(x, y, TEAR) for x in (4, 11) for y in (8, 9, 10, 11)]))
+dm = (240, 200, 170); glow = LASH + [(2, 9, BL), (3, 9, BL), (12, 9, BL), (13, 9, BL), (4, 2, W), (5, 2, W), (2, 8, W), (13, 8, W)]
+four("DERM", dm, "n", "smile", "up", glow)

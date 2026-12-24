@@ -1,4 +1,7 @@
 CAPS = {
+"ny": {"h1": "31st night duty? Why is it always me?", "m1": "I did Diwali. I did Christmas. Don't even look at me.", "s1": "Drunk people on bikes? I'm scrubbing in at 12.",
+  "o1": "Fireworks. Fractures. Best night of the year, bro.", "p1": "And how does this roster make you feel?", "e1": "At 12:01, you'll all be calling me.",
+  "d1": "Sorry. What is a night duty?", "pt": "Doctor, I've had this cough since 2019. I wanted it checked before New Year."},
 "sodium": {"n1": "Sodium's 118!", "m1": "3% saline. Push it!", "e1": "Wait. Check cortisol and TSH.", "k1": "Urine osmolality. Urine sodium. Serum osmolality.",
   "o1": "Just salt his food, bro.", "p1": "How much water does he drink?", "pt": "6 litres a day. For my skin.", "p2": "Psychogenic polydipsia.",
   "x1": "Is he seizing? No? Then go slow.", "x2": "Too fast, and you fry his pons."},
@@ -15,4 +18,5 @@ ROLE = {"NURSE": ("NURSE", (232, 84, 150)), "MED": ("INTERNAL MEDICINE", (59, 11
         "NEPH": ("NEPHROLOGY", (107, 63, 160)), "PSY": ("PSYCHIATRY", (138, 90, 52)), "ORTHO": ("ORTHO BRO", (29, 47, 107)),
         "ER": ("EMERGENCY MED", (31, 139, 86)), "ENDO": ("ENDOCRINOLOGY", (194, 69, 122)), "NEURO2": ("NEUROLOGY", (122, 34, 54)), "NEURO": ("NEUROLOGY", (122, 34, 54)),
         "SURG": ("SURGERY", (47, 143, 134)), "ID": ("INFECTIOUS DISEASES", (217, 130, 43)), "GASTRO": ("GASTRO", (107, 122, 42)),
+        "INTERN": ("INTERN", (30, 120, 200)), "DERM": ("DERMATOLOGY", (150, 90, 190)),
         "PAT": ("PATIENT", (74, 85, 96))}

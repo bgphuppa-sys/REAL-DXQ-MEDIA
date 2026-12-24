@@ -37,9 +37,14 @@ def bounce(t0, t1, bpm, bass, mel, g=1.0):
         add(mus, t, HAT, 0.05 * g); t += st; k += 1
 MEL = [76, 0, 79, 0, 83, 79, 76, 0, 78, 0, 81, 0, 79, 78, 76, 0, 74, 0, 78, 0, 83, 0, 78, 0, 76, 79, 83, 88, 83, 0, 0, 0]
 # find the hero / twist moment: first card start; music lifts at the last two line segments
-card_t = next(s["t0"] for s in SEGS if s["type"] == "card")
+card_t = next((s["t0"] for s in SEGS if s["type"] == "card"), None)
+if card_t is None: card_t = next(s["t0"] for s in SEGS if s.get("clock"))
 bounce(0.0, card_t - 0.05, 124, [40, 45, 36, 43], MEL, 0.85)
-bounce(card_t, END, 100, [40, 45, 47, 40], [76, 0, 0, 79, 0, 0, 83, 0, 0, 0, 81, 0, 79, 0, 0, 0], 0.55)
+if cfg.get("night"):
+    cta_t = next(s["t0"] for s in SEGS if s["type"] == "cta"); react_t = next(s["t0"] for s in SEGS if s["type"] == "react")
+    bounce(card_t, react_t - 0.05, 100, [40, 40, 40, 40], [0] * 8, 0.3)
+    bounce(cta_t, END, 124, [40, 45, 36, 43], MEL, 0.9)
+else: bounce(card_t, END, 100, [40, 45, 47, 40], [76, 0, 0, 79, 0, 0, 83, 0, 0, 0, 81, 0, 79, 0, 0, 0], 0.55)
 mus[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))
 def whoosh(d=0.26):
     n = int(d * SR); x = noise(d); y = np.zeros(n); s = 0; k = np.linspace(0.02, 0.35, n)
@@ -67,6 +72,16 @@ for s in SEGS:
     if s["type"] == "line" and s["shot"] == "mon":
         t = 0.05
         while t < s["t1"]: add(sfx, t, np.concatenate([mbeep(980, 0.1), np.zeros(int(0.05 * SR)), mbeep(980, 0.1)]), 0.09); t += 0.45
+for s in SEGS:
+    if s.get("hook"):
+        for i, n_ in enumerate((88, 95)): add(sfx, 0.02 + i * 0.11, ding() * np.exp(-t_(0.6) * 4), 0.08)
+        add(sfx, 0.0, thud(), 0.45)
+    if s.get("clock"):
+        t = s["t0"]
+        while t < s["t1"]: add(sfx, t, mbeep(1600, 0.02), 0.12); t += 0.5
+    if s["type"] == "cta" and cfg.get("night"):
+        for dt in (0.0, 0.4, 0.9, 1.35, 1.7):
+            add(sfx, s["t0"] + dt, lp(noise(0.5), 0.25) * np.exp(-t_(0.5) * 9), 0.5); add(sfx, s["t0"] + dt + 0.04, (noise(0.4) - lp(noise(0.4), 0.4)) * (rng.uniform(0, 1, int(0.4 * SR)) > 0.985) * np.exp(-t_(0.4) * 6), 0.5)
 for s in SEGS:
     if s["type"] != "line": continue
     x, sr = sf.read(f"{ED}/vo/{s['k']}.wav", dtype="float64")
