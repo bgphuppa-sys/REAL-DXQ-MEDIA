@@ -1,0 +1,58 @@
+{
+ "f1": [
+  "INTERN",
+  "am_puck",
+  1.18,
+  "Good morning! May I take a full history?",
+  "Good morning! May I take a full history?"
+ ],
+ "o1": [
+  "OLD",
+  "am_puck",
+  0.95,
+  "Same as yesterday.",
+  "Same as yesterday."
+ ],
+ "f2": [
+  "INTERN",
+  "am_puck",
+  1.1,
+  "May I please try the I V line?",
+  "May I please try the IV line?"
+ ],
+ "o2": [
+  "OLD",
+  "am_puck",
+  0.95,
+  "Call the new intern.",
+  "Call the new intern."
+ ],
+ "f3": [
+  "INTERN",
+  "am_puck",
+  1.18,
+  "My first night duty! So exciting!",
+  "My first night duty! So exciting!"
+ ],
+ "o3": [
+  "OLD",
+  "am_puck",
+  0.95,
+  "Wake me only if somebody is dying.",
+  "Wake me only if somebody is dying."
+ ],
+ "f4": [
+  "INTERN",
+  "am_puck",
+  1.18,
+  "I promise. I will never say, come tomorrow.",
+  "I promise. I will never say \"come tomorrow\"."
+ ],
+ "o4": [
+  "OLD",
+  "am_puck",
+  0.95,
+  "Come tomorrow.",
+  "Come tomorrow."
+ ]
+}

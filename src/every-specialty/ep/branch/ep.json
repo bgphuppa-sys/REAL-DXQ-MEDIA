@@ -1,0 +1,106 @@
+{
+ "title": [
+  "PICK YOUR PG BRANCH",
+  " \u00b7 CHOOSE WISELY"
+ ],
+ "hook": [
+  "YOU GOT YOUR RANK.",
+  "NOW PICK A BRANCH."
+ ],
+ "cast": {
+  "INTERN": -2.3,
+  "MED": -7.0,
+  "SURG": -4.6,
+  "RADIO": 2.6,
+  "DERM": 4.9,
+  "PSY": 7.2,
+  "COMMED": -9.4,
+  "ORTHO": 9.4
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "h1",
+   "shot": "INTERN",
+   "pose": "shrug",
+   "v": "x",
+   "hook": true
+  },
+  {
+   "k": "m1",
+   "shot": "MED",
+   "pose": "cross"
+  },
+  {
+   "k": "s1",
+   "shot": "SURG",
+   "pose": "point"
+  },
+  {
+   "k": "r1",
+   "shot": "RADIO",
+   "pose": "idle"
+  },
+  {
+   "k": "d1",
+   "shot": "DERM",
+   "pose": "shrug"
+  },
+  {
+   "k": "o1",
+   "shot": "ORTHO",
+   "pose": "flex"
+  },
+  {
+   "k": "p1",
+   "shot": "PSY",
+   "pose": "hold"
+  },
+  {
+   "k": "c1",
+   "shot": "COMMED",
+   "pose": "raise"
+  },
+  {
+   "react": "INTERN",
+   "pose": "shrug",
+   "v": "x",
+   "dur": 0.7
+  },
+  {
+   "k": "e1",
+   "shot": "INTERN",
+   "pose": "shrug",
+   "v": "s"
+  },
+  {
+   "cta": "COMMENT YOUR|BRANCH",
+   "sub": "AND SEND THIS TO THE CONFUSED ONE",
+   "shot": "INTERN",
+   "pose": "shrug",
+   "v": "s",
+   "dur": 2.0
+  }
+ ],
+ "words": {
+  "rank": 1,
+  "branch": 1,
+  "medicine": 1,
+  "sleep": 1,
+  "never": 1,
+  "surgery": 1,
+  "retractor": 1,
+  "radiology": 1,
+  "correlate": 1,
+  "dermatology": 1,
+  "emergencies": 1,
+  "ortho": 1,
+  "lift": 1,
+  "psychiatry": 1,
+  "minds": 1,
+  "community": 1,
+  "wedding": 1,
+  "mba": 1
+ },
+ "simple": true
+}

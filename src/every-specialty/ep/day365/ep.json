@@ -1,0 +1,98 @@
+{
+ "title": [
+  "INTERNSHIP",
+  " \u00b7 BEFORE AND AFTER"
+ ],
+ "hook": [
+  "INTERNSHIP:",
+  "DAY 1 vs DAY 365"
+ ],
+ "cast": {
+  "INTERN": -2.3,
+  "OLD": 2.6
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "f1",
+   "shot": "INTERN",
+   "pose": "raise",
+   "hook": true,
+   "clock": "DAY 1",
+   "clockcol": "g"
+  },
+  {
+   "k": "o1",
+   "shot": "OLD",
+   "pose": "idle",
+   "clock": "DAY 365"
+  },
+  {
+   "k": "f2",
+   "shot": "INTERN",
+   "pose": "point",
+   "clock": "DAY 1",
+   "clockcol": "g"
+  },
+  {
+   "k": "o2",
+   "shot": "OLD",
+   "pose": "shrug",
+   "clock": "DAY 365"
+  },
+  {
+   "k": "f3",
+   "shot": "INTERN",
+   "pose": "flex",
+   "clock": "DAY 1",
+   "clockcol": "g"
+  },
+  {
+   "k": "o3",
+   "shot": "OLD",
+   "pose": "cross",
+   "clock": "DAY 365"
+  },
+  {
+   "k": "f4",
+   "shot": "INTERN",
+   "pose": "hold",
+   "clock": "DAY 1",
+   "clockcol": "g"
+  },
+  {
+   "k": "o4",
+   "shot": "OLD",
+   "pose": "point",
+   "v": "s",
+   "clock": "DAY 365",
+   "sfx": "scratch"
+  },
+  {
+   "react": "INTERN",
+   "pose": "shrug",
+   "v": "x",
+   "dur": 0.8
+  },
+  {
+   "cta": "SEND THIS TO THE INTERN|WHO HAS CHANGED",
+   "sub": "THEY KNOW WHAT THEY DID",
+   "shot": "OLD",
+   "pose": "shrug",
+   "v": "s",
+   "dur": 2.0
+  }
+ ],
+ "words": {
+  "history": 1,
+  "yesterday": 1,
+  "intern": 1,
+  "night": 1,
+  "duty": 1,
+  "exciting": 1,
+  "dying": 1,
+  "never": 1,
+  "tomorrow": 1
+ },
+ "simple": true
+}

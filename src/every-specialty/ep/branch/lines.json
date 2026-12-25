@@ -1,0 +1,65 @@
+{
+ "h1": [
+  "INTERN",
+  "am_puck",
+  1.16,
+  "I got my rank. Which branch do I take?",
+  "I got my rank. Which branch do I take?"
+ ],
+ "m1": [
+  "MED",
+  "am_liam",
+  1.18,
+  "Medicine. You will know everything, and sleep never.",
+  "Medicine. You will know everything, and sleep never."
+ ],
+ "s1": [
+  "SURG",
+  "am_eric",
+  1.16,
+  "Surgery. Hold this retractor for three years.",
+  "Surgery. Hold this retractor for 3 years."
+ ],
+ "r1": [
+  "RADIO",
+  "bm_daniel",
+  1.14,
+  "Radiology. Please correlate clinically.",
+  "Radiology. Please correlate clinically."
+ ],
+ "d1": [
+  "DERM",
+  "af_bella",
+  1.12,
+  "Dermatology. No emergencies. Not with that rank.",
+  "Dermatology. No emergencies. Not with THAT rank."
+ ],
+ "o1": [
+  "ORTHO",
+  "am_fenrir",
+  1.08,
+  "Orthopaedics! Bro, do you even lift?",
+  "Orthopaedics! Bro, do you even lift?"
+ ],
+ "p1": [
+  "PSY",
+  "bm_lewis",
+  1.14,
+  "Psychiatry. Your family will ask you to read minds.",
+  "Psychiatry. Your family will ask you to read minds."
+ ],
+ "c1": [
+  "COMMED",
+  "af_nova",
+  1.16,
+  "Community medicine. Explain it at every wedding.",
+  "Community medicine. Explain it at every wedding."
+ ],
+ "e1": [
+  "INTERN",
+  "am_puck",
+  1.12,
+  "Is it too late for an M B A?",
+  "Is it too late for an MBA?"
+ ]
+}

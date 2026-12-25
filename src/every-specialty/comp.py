@@ -30,7 +30,7 @@ def weight(w):
 CHUNKS = {}
 for k in lines:
     ws = WORDS.get(k) or []; a = ws[0][1] if ws else 0.05; b = ws[-1][2] if ws else 1.0
-    toks = CAPS[EP][k].split(); wt = [weight(x) for x in toks]; tot = sum(wt); t = a; timed = []
+    toks = (CAPS[EP][k] if EP in CAPS else lines[k][4]).split(); wt = [weight(x) for x in toks]; tot = sum(wt); t = a; timed = []
     for x, w_ in zip(toks, wt): timed.append((x, t)); t += (b - a) * w_ / tot
     ch = []; cur = []
     for x, t0 in timed:
@@ -136,8 +136,9 @@ def frame(t):
         else: topbar(d)
         if s.get("clock"):
             f = BLACK(64); w = d.textlength(s["clock"], font=f) + 70
-            d.rounded_rectangle((WD / 2 - w / 2, 1300, WD / 2 + w / 2, 1400), 18, fill=(12, 6, 8), outline=RED, width=6)
-            d.text((WD / 2, 1350), s["clock"], font=f, fill=(255, 70, 70), anchor="mm")
+            gc = (60, 220, 120) if s.get("clockcol") == "g" else RED
+            d.rounded_rectangle((WD / 2 - w / 2, 1300, WD / 2 + w / 2, 1400), 18, fill=(12, 6, 8), outline=gc, width=6)
+            d.text((WD / 2, 1350), s["clock"], font=f, fill=gc if s.get("clockcol") == "g" else (255, 70, 70), anchor="mm")
         duck = s["pose"] == "duck"
         chip(d, s["who"], 1390 if ins else (450 if duck else 1010), cfg.get("chips", {}).get(s["who"])); caption(d, s["k"], tl, 1515 if ins else (580 if duck else 1135))
         return im

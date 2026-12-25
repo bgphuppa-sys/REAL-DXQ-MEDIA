@@ -1,0 +1,96 @@
+{
+ "title": [
+  "YOU SAID \"MBBS\"",
+  " \u00b7 NOW EVERYONE IS A PATIENT"
+ ],
+ "hook": [
+  "POV: YOU TOLD THE FAMILY",
+  "YOU'RE IN MBBS"
+ ],
+ "cast": {
+  "MUM": -2.4,
+  "AUNTY": 2.4,
+  "UNCLE": 4.8,
+  "COUSIN": -4.8,
+  "GRAN": 7.2,
+  "DAD": -7.2,
+  "STU": 0.0
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "h1",
+   "shot": "MUM",
+   "pose": "raise",
+   "hook": true
+  },
+  {
+   "k": "a1",
+   "shot": "AUNTY",
+   "pose": "point"
+  },
+  {
+   "k": "u1",
+   "shot": "UNCLE",
+   "pose": "shrug"
+  },
+  {
+   "k": "c1",
+   "shot": "COUSIN",
+   "pose": "cross",
+   "v": "s"
+  },
+  {
+   "k": "g1",
+   "shot": "GRAN",
+   "pose": "idle"
+  },
+  {
+   "k": "d1",
+   "shot": "DAD",
+   "pose": "hold"
+  },
+  {
+   "k": "s1",
+   "shot": "STU",
+   "pose": "shrug",
+   "v": "x"
+  },
+  {
+   "k": "m1",
+   "shot": "MUM",
+   "pose": "point",
+   "v2": "s"
+  },
+  {
+   "react": "STU",
+   "pose": "shrug",
+   "v": "x",
+   "dur": 0.8
+  },
+  {
+   "cta": "SEND THIS TO THE|FAMILY DOCTOR",
+   "sub": "WHO IS STILL IN FIRST YEAR",
+   "shot": "STU",
+   "pose": "shrug",
+   "v": "s",
+   "dur": 2.0
+  }
+ ],
+ "words": {
+  "doctor": 1,
+  "rash": 1,
+  "400": 1,
+  "sick": 1,
+  "thin": 1,
+  "google": 1,
+  "kidney": 1,
+  "failure": 1,
+  "cramp": 1,
+  "first": 1,
+  "year": 1,
+  "injection": 1
+ },
+ "simple": true,
+ "set": "home"
+}

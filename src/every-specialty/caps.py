@@ -24,4 +24,9 @@ ROLE = {"NURSE": ("NURSE", (232, 84, 150)), "MED": ("INTERNAL MEDICINE", (59, 11
         "INTERN": ("INTERN", (30, 120, 200)), "DERM": ("DERMATOLOGY", (150, 90, 190)),
         "SIR": ("CONSULTANT", (30, 44, 84)), "NODDER": ("THE NODDER", (232, 84, 120)), "CALLER": ("THE FAKE CALL", (36, 140, 128)),
         "WRONG": ("CONFIDENTLY WRONG", (214, 130, 30)), "TOPPER": ("THE TOPPER", (86, 86, 200)),
+        "STU": ("MED STUDENT", (214, 92, 46)), "MUM": ("MUM", (176, 40, 90)), "DAD": ("DAD", (70, 100, 130)), "AUNTY": ("AUNTY", (31, 138, 112)),
+        "UNCLE": ("UNCLE", (130, 112, 70)), "GRAN": ("GRANDMA", (140, 110, 180)), "COUSIN": ("COUSIN", (40, 44, 56)), "LOVE": ("YOUR PARTNER", (214, 76, 108)),
+        "OLD": ("INTERN", (110, 100, 80)), "INTERN": ("INTERN", (30, 120, 200)), "RADIO": ("RADIOLOGY", (48, 56, 72)), "COMMED": ("COMMUNITY MEDICINE", (47, 143, 90)),
+        "ATTA": ("RELATIVE #1", (196, 108, 20)), "ATTB": ("RELATIVE #2", (58, 106, 176)), "ATTC": ("RELATIVE #3", (90, 90, 90)), "ATTD": ("RELATIVE #4", (90, 122, 50)),
+        "ATTE": ("RELATIVE #5", (138, 74, 154)),
         "PAT": ("PATIENT", (74, 85, 96))}

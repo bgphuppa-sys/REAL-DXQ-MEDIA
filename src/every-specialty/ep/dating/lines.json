@@ -1,0 +1,72 @@
+{
+ "l1": [
+  "LOVE",
+  "af_heart",
+  1.05,
+  "We need to talk.",
+  "We need to talk."
+ ],
+ "d1": [
+  "STU",
+  "am_puck",
+  1.14,
+  "Okay. Since when?",
+  "Okay. Since when?"
+ ],
+ "l2": [
+  "LOVE",
+  "af_heart",
+  1.14,
+  "You never have time for me.",
+  "You never have time for me."
+ ],
+ "d2": [
+  "STU",
+  "am_puck",
+  1.14,
+  "Is this acute, or chronic?",
+  "Is this acute, or chronic?"
+ ],
+ "l3": [
+  "LOVE",
+  "af_heart",
+  1.12,
+  "Do you even love me?",
+  "Do you even love me?"
+ ],
+ "d3": [
+  "STU",
+  "am_puck",
+  1.16,
+  "Define love. Is it a diagnosis of exclusion?",
+  "Define love. Is it a diagnosis of exclusion?"
+ ],
+ "l4": [
+  "LOVE",
+  "af_heart",
+  1.1,
+  "I am breaking up with you.",
+  "I am breaking up with you."
+ ],
+ "d4": [
+  "STU",
+  "am_puck",
+  1.1,
+  "Any associated symptoms?",
+  "Any associated symptoms?"
+ ],
+ "l5": [
+  "LOVE",
+  "af_heart",
+  1.08,
+  "Yes. Your friend from radiology.",
+  "Yes. Your friend from radiology."
+ ],
+ "d5": [
+  "STU",
+  "am_puck",
+  1.12,
+  "Fair. They actually go home.",
+  "Fair. They actually go home."
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "h1": [
+  "MUM",
+  "bf_emma",
+  1.12,
+  "Everyone! Our child is a doctor now!",
+  "Everyone! Our child is a doctor now!"
+ ],
+ "a1": [
+  "AUNTY",
+  "af_sarah",
+  1.14,
+  "Good. Look at this rash.",
+  "Good. Look at this rash."
+ ],
+ "u1": [
+  "UNCLE",
+  "am_onyx",
+  1.14,
+  "My sugar is four hundred. Is that bad?",
+  "My sugar is 400. Is that bad?"
+ ],
+ "c1": [
+  "COUSIN",
+  "am_liam",
+  1.16,
+  "Make me a sick leave certificate.",
+  "Make me a sick leave certificate."
+ ],
+ "g1": [
+  "GRAN",
+  "bf_alice",
+  1.05,
+  "A doctor? Then why are you so thin?",
+  "A doctor? Then why are you so thin?"
+ ],
+ "d1": [
+  "DAD",
+  "bm_george",
+  1.1,
+  "Google says kidney failure. I had a leg cramp.",
+  "Google says kidney failure. I had a leg cramp."
+ ],
+ "s1": [
+  "STU",
+  "am_puck",
+  1.12,
+  "I am in first year!",
+  "I am in FIRST year!"
+ ],
+ "m1": [
+  "MUM",
+  "bf_emma",
+  1.14,
+  "First year, but very talented. Give them an injection.",
+  "First year, but very talented. Give them an injection."
+ ]
+}

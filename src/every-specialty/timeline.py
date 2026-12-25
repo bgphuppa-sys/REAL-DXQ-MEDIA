@@ -11,7 +11,7 @@ def build(ep):
             k = e["k"]; d = sf.info(f"{ED}/vo/{k}.wav").duration
             hold = 0.35 if e.get("v2") else 0.0
             segs.append(dict(type="line", t0=t, t1=t + d + GAP + hold, k=k, who=lines[k][0], text=lines[k][3], shot=e["shot"],
-                             pose=e.get("pose", "idle"), v=e.get("v", "c"), v2=e.get("v2"), vo_end=t + d, insert=e.get("insert"), sfx=e.get("sfx"), hook=e.get("hook"), clock=e.get("clock"), open=e.get("open"), nod=e.get("nod")))
+                             pose=e.get("pose", "idle"), v=e.get("v", "c"), v2=e.get("v2"), vo_end=t + d, insert=e.get("insert"), sfx=e.get("sfx"), hook=e.get("hook"), clock=e.get("clock"), open=e.get("open"), nod=e.get("nod"), clockcol=e.get("clockcol")))
             t += d + GAP + hold
         elif "react" in e:
             segs.append(dict(type="react", t0=t, t1=t + e["dur"], shot=e["react"], pose=e.get("pose", "idle"), v=e["v"])); t += e["dur"]

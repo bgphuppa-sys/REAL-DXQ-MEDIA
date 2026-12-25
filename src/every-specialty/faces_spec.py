@@ -39,3 +39,23 @@ four("NODDER", (206, 152, 114), "n", "smile", "up", LASH + [(2, 9, BL), (13, 9, 
 four("CALLER", (170, 116, 82), "side", "flat", "up", LASH)
 four("WRONG", (216, 168, 126), "n", "smile", "smug", [], s=face((216, 168, 126), "closed", "smile", "smug", []))
 four("TOPPER", (194, 142, 104), "n", "smile", "up", GL((40, 60, 130)) + LASH)
+# five-reel batch: family, partner, tired intern, specialists, relatives
+BD = [(7, 2, (200, 30, 40)), (8, 2, (200, 30, 40))]; WR = lambda sk: [(x, 9, tuple(max(0, c - 35) for c in sk)) for x in (2, 3, 12, 13)]
+def moust(c): return [(x, 10, c) for x in range(4, 12)] + [(4, 11, c), (11, 11, c)]
+mm = (192, 134, 96); four("MUM", mm, "n", "smile", "up", BD + LASH)
+four("DAD", (176, 122, 86), "n", "flat", "thick", moust((50, 40, 36)))
+au = (206, 154, 112); four("AUNTY", au, "side", "smirk", "smug", BD + LASH)
+four("UNCLE", (168, 112, 80), "n", "smile", "n", moust((185, 185, 190)))
+gr = (184, 132, 100); four("GRAN", gr, "n", "wobble", "worry", GL((150, 150, 160)) + BD + WR(gr))
+four("COUSIN", (200, 146, 104), "side", "smile", "smug", [])
+lv = (214, 164, 126); ANG = [(3, 3, K), (4, 3, K), (5, 4, K), (6, 4, K), (9, 4, K), (10, 4, K), (11, 3, K), (12, 3, K)]
+four("LOVE", lv, "n", "flat", "up", LASH + [(2, 9, BL), (13, 9, BL)], s=face(lv, "n", "flat", "none", LASH + ANG))
+ol = (196, 142, 104); heavy = [(x, y, BAG) for x in (3, 4, 5, 6, 9, 10, 11, 12) for y in (8,)] + [(x, y, (115, 80, 62)) for x in range(4, 12) for y in (13, 14, 15) if (x + y) % 2]
+four("OLD", ol, "sleepy", "flat", "n", heavy, x=face(ol, "sleepy", "O", "n", heavy), s=face(ol, "closed", "flat", "n", heavy))
+four("RADIO", (198, 146, 108), "sleepy", "smirk", "n", GL((30, 30, 34)))
+four("COMMED", (188, 130, 92), "n", "smile", "up", LASH)
+four("ATTA", (170, 114, 78), "wide", "flat", "worry", moust((30, 22, 20)))
+four("ATTB", (204, 150, 110), "n", "wobble", "worry", BD + LASH)
+four("ATTC", (156, 102, 70), "side", "smirk", "smug", moust((40, 30, 26)))
+four("ATTD", (186, 128, 90), "n", "flat", "n", [])
+four("ATTE", (196, 140, 102), "shy", "smile", "up", BD + LASH + WR((196, 140, 102)))

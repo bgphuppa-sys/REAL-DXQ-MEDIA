@@ -7,7 +7,8 @@ k = Kokoro(f"{A}/kokoro-v1.0.onnx", f"{A}/voices-v1.0.bin"); tk = Tokenizer()
 FIX = {"labetalol": "ləbˈɛtəlˌɔːl", "atelectasis": "ˌætəlˈɛktəsɪs", "myxoedema": "mˌɪksədˈiːmə", "meropenem": "mˌɛɹoʊpˈɛnəm",
        "amlodipine": "æmlˈoʊdɪpˌiːn", "bronchiectasis": "bɹˌɑːŋkɪˈɛktəsɪs"}
 d = {}
-for key, (who, voice, sp, text) in json.load(open(LJ)).items():
+for key, ent in json.load(open(LJ)).items():
+    who, voice, sp, text = ent[:4]
     if only and key not in only: continue
     ph = tk.phonemize(text, "en-us")
     for w, good in FIX.items():

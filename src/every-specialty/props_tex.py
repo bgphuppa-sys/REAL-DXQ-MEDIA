@@ -110,3 +110,14 @@ board("rounds", [("WARD 7 - ROUNDS", B), ("Bed 4: clubbing", Rd), ("Causes = ?",
 im = Image.new("RGB", (240, 430), (16, 20, 30)); d = ImageDraw.Draw(im)
 d.text((120, 130), "0", font=f(70), fill=Wt, anchor="mm"); d.text((120, 215), "CALLS", font=f(34), fill=(255, 90, 90), anchor="mm")
 im.save(f"{OUT}/phone_nocall.png"); print("rounds props ok")
+# five-reel batch
+for n_ in ("family", "dating", "day365", "branch", "attend"): monitor(n_, None, 84, 97, "124/80")
+board("family", [("HOME", B)]); board("dating", [("HOME", B)])
+board("day365", [("WARD 7 - TODAY", B), ("New interns join!", Gn), ("Rounds 9 AM", B), ("Discharges: 6", Rd), ("Wash hands :)", Gn)])
+board("branch", [("COUNSELLING DAY", B), ("Seats filling...", Rd), ("Choose wisely", B), ("No refunds", Rd), ("All the best :)", Gn)])
+board("attend", [("NIGHT RULES", B), ("1 relative / bed", Rd), ("Visiting 4-6 PM", B), ("Now: 3 AM", Rd), ("Silence please", Gn)])
+for i, col in enumerate(((90, 140, 200), (200, 110, 90), (110, 160, 110))):
+    im = Image.new("RGB", (300, 360), (250, 244, 232)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 299, 359), outline=(120, 80, 40), width=18); d.rectangle((40, 40, 260, 320), fill=col)
+    d.ellipse((110, 90, 190, 170), fill=(232, 190, 150)); d.rectangle((90, 180, 210, 320), fill=(60, 60, 80)); im.save(f"{OUT}/photo{i}.png")
+print("batch props ok")

@@ -1,0 +1,58 @@
+{
+ "a1": [
+  "ATTA",
+  "am_michael",
+  1.18,
+  "Doctor! Doctor! The drip is finished!",
+  "Doctor! Doctor! The drip is finished!"
+ ],
+ "x1": [
+  "INTERN",
+  "am_puck",
+  1.1,
+  "It is half full.",
+  "It is half full."
+ ],
+ "b1": [
+  "ATTB",
+  "af_sarah",
+  1.14,
+  "He ate one banana. Will he survive?",
+  "He ate one banana. Will he survive?"
+ ],
+ "c1": [
+  "ATTC",
+  "am_onyx",
+  1.14,
+  "My cousin is a compounder. He says give injection.",
+  "My cousin is a compounder. He says give injection."
+ ],
+ "d1": [
+  "ATTD",
+  "bm_fable",
+  1.14,
+  "When is the discharge?",
+  "When is the discharge?"
+ ],
+ "x2": [
+  "INTERN",
+  "am_puck",
+  1.12,
+  "He came ten minutes ago!",
+  "He came 10 minutes ago!"
+ ],
+ "e1": [
+  "ATTE",
+  "af_nicole",
+  1.1,
+  "Doctor, check my B P also.",
+  "Doctor, check my BP also."
+ ],
+ "pt": [
+  "PAT",
+  "am_adam",
+  1.05,
+  "Doctor. I don't know any of these people.",
+  "Doctor. I don't know any of these people."
+ ]
+}

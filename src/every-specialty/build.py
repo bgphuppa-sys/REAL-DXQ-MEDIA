@@ -103,6 +103,36 @@ box("PumpS", (0.14, 0.02, 0.08), (-0.85, 2.43, 1.32), mat("PumpScr", srgb("#7fff
 box("IVBag", (0.18, 0.05, 0.26), (-0.85, 2.58, 1.9), mat("IVB", (0.85, 0.95, 1.0), 0.1, alpha=0.6), bevel=0.02)
 box("Chair", (0.5, 0.5, 0.45), (-2.4, 2.6, 0.225), mat("ChairM", srgb("#3f6fb0"), 0.6)); box("ChairB", (0.5, 0.08, 0.5), (-2.4, 2.83, 0.7), bpy.data.materials["ChairM"])
 
+# ---------- alternative set: family living room ----------
+HOME = CFG.get("set") == "home"
+if HOME:
+    for o_ in list(sc.objects): bpy.data.objects.remove(o_)
+    for i in range(34): box("Plank", (0.78, 22, 0.06), (-13.2 + i * 0.8, -6, -0.03), mat(f"Wood{i}", srgb(["#b9854f", "#a8743f", "#c49360"][i % 3]), 0.45), bevel=0.004)
+    box("Wall", (28, 0.3, 5), (0, 3.45, 2.5), mat("HWall", srgb("#e8c79c"), 0.9), bevel=0)
+    box("Dado", (28, 0.32, 0.9), (0, 3.42, 0.45), mat("HDado", srgb("#9a5a3c"), 0.7), bevel=0)
+    box("Ceiling", (28, 16, 0.2), (0, -3, 4.6), mat("HCeil", srgb("#f1e6d4"), 0.9), bevel=0)
+    sofa = mat("Sofa", srgb("#2f7a78"), 0.85); cush = [mat(f"Cush{i}", srgb(c_), 0.9) for i, c_ in enumerate(("#f2b53a", "#d8506a", "#f4efe2"))]
+    for sx in (-6.0, 0.0, 6.0):
+        box("SofaBase", (2.6, 0.8, 0.5), (sx, 2.75, 0.35), sofa, bevel=0.06); box("SofaBack", (2.6, 0.3, 0.8), (sx, 3.12, 0.95), sofa, bevel=0.1)
+        for e_ in (-1.35, 1.35): box("SofaArm", (0.25, 0.85, 0.75), (sx + e_, 2.75, 0.55), sofa, bevel=0.08)
+        for i, cx in enumerate((-0.7, 0.55)): box("Pillow", (0.55, 0.2, 0.45), (sx + cx, 2.92, 0.85), cush[(i + int(sx)) % 3], bevel=0.1)
+    for i, px in enumerate((-8.4, -5.4, -1.4, 1.5, 5.0, 8.4)):
+        plane("Photo", (0.62, 0.74), (px, 3.28, 2.2 + 0.18 * (i % 2)), img_mat(f"Ph{i}", f"{W}/tex/photo{i % 3}.png", 0.25))
+    for wx in (-3.6, 3.6):
+        plane("HWin", (1.5, 1.3), (wx, 3.27, 2.1), img_mat(f"HW{wx}", f"{W}/tex/window.png", 1.1))
+        for e_ in (-0.92, 0.92): box("Curtain", (0.34, 0.1, 1.75), (wx + e_, 3.2, 2.0), mat("HCurt", srgb("#c8453c"), 0.9), bevel=0.05)
+    for lx in (-2.6, 2.6, -7.6, 7.6):
+        cyl("LampPole", 0.025, 1.5, (lx, 3.05, 0.75), mat("Brass", srgb("#c9a14a"), 0.3))
+        cyl("Shade", 0.22, 0.3, (lx, 3.05, 1.62), mat("Shade", srgb("#ffe3a8"), 0.6, em=srgb("#ffd180"), ems=2.2))
+    for px in (-4.6, 4.6):
+        cyl("Pot", 0.2, 0.36, (px, 2.95, 0.18), mat("Pot", srgb("#b5603a"), 0.7))
+        for k_ in range(9): box("Leaf", (0.22, 0.12, 0.34), (px + 0.16 * math.sin(k_ * 2.1), 2.95 + 0.1 * math.cos(k_ * 1.7), 0.55 + 0.07 * k_), mat("Leaf", srgb("#3f8f4a"), 0.8), bevel=0.05, rot=(0.3 * math.sin(k_), 0.4 * math.cos(k_), k_))
+    gm = [mat(f"Gen{i}", srgb(c_), 0.6, em=srgb(c_), ems=0.6) for i, c_ in enumerate(("#ff9d1a", "#ffd21a", "#3f8f4a"))]
+    x_ = -10.0; i = 0
+    while x_ < 10.0:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.075, location=(x_, 3.22, 3.05 - 0.22 * abs(math.sin(x_ * 1.3))), segments=10, ring_count=6)
+        bpy.context.active_object.data.materials.append(gm[0 if i % 5 else 1]); x_ += 0.15; i += 1
+
 # ---------- characters ----------
 def face_mat(name):
     m = bpy.data.materials.new("Face_" + name); m.use_nodes = True; nt = m.node_tree
@@ -119,7 +149,7 @@ def face_mat(name):
     nt.links.new(prev, p.inputs["Base Color"]); nt.links.new(prev, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 0.22
     return m
 CH = {}
-def character(name, skin, top, pants, hair, hscale=1.0, wscale=1.0, coat=None, cap=None, parent=None, loc=(0, 0, 0), seated=False, label=None, lcol="#ffd24a", tie=None, glasses=False):
+def character(name, skin, top, pants, hair, hscale=1.0, wscale=1.0, coat=None, cap=None, parent=None, loc=(0, 0, 0), seated=False, label=None, lcol="#ffd24a", tie=None, glasses=False, face=None, pallu=None, bald=False):
     root = empty(name, loc, parent); root.rotation_mode = "XYZ"
     ms = mat(name + "_skin", srgb(skin), 0.7); mt = mat(name + "_top", srgb(top), 0.8); mp = mat(name + "_pants", srgb(pants), 0.8); mh = mat(name + "_hair", srgb(hair), 0.9)
     s = hscale; w = wscale; hip = 0.0 if seated else 0.92 * s
@@ -136,8 +166,15 @@ def character(name, skin, top, pants, hair, hscale=1.0, wscale=1.0, coat=None, c
     neck = hip + 0.66 * s
     hpiv = empty(name + "_headpiv", (0, 0, neck), root); hpiv.rotation_mode = "XYZ"
     box(name + "_head", (0.5, 0.46, 0.5), (0, 0, 0.27), ms, hpiv, 0.03)
-    fc = plane(name + "_face", (0.46, 0.46), (0, -0.232, 0.27), face_mat(name), parent=hpiv)
-    box(name + "_hair", (0.53, 0.49, 0.14), (0, 0.01, 0.55), mh, hpiv, 0.02); box(name + "_hairb", (0.53, 0.12, 0.35), (0, 0.2, 0.4), mh, hpiv, 0.02)
+    fc = plane(name + "_face", (0.46, 0.46), (0, -0.232, 0.27), face_mat(face or name), parent=hpiv)
+    if bald:
+        for sx in (-0.26, 0.26): box(name + "_side", (0.04, 0.4, 0.14), (sx, 0.04, 0.34), mh, hpiv, 0.01)
+        box(name + "_hairb", (0.53, 0.08, 0.16), (0, 0.22, 0.32), mh, hpiv, 0.02)
+    else:
+        box(name + "_hair", (0.53, 0.49, 0.14), (0, 0.01, 0.55), mh, hpiv, 0.02); box(name + "_hairb", (0.53, 0.12, 0.35), (0, 0.2, 0.4), mh, hpiv, 0.02)
+    if pallu:
+        pm = mat(name + "_pallu", srgb(pallu), 0.8)
+        box(name + "_pallu", (0.2, 0.03, 0.86 * s), (0.02, -0.175 * w, hip + 0.34 * s), pm, root, 0.01, rot=(0, math.radians(34), 0))
     if cap: box(name + "_cap", (0.55, 0.51, 0.13), (0, 0.0, 0.58), mat(name + "_capm", srgb(cap), 0.8), hpiv, 0.03)
     arms = {}
     for side, sx in (("L", 0.36), ("R", -0.36)):
@@ -145,7 +182,7 @@ def character(name, skin, top, pants, hair, hscale=1.0, wscale=1.0, coat=None, c
         box(f"{name}_armm{side}", (0.17, 0.2, 0.6 * s), (0, 0, -0.3 * s), bpy.data.materials[name + "_coat"] if coat else mt, ap)
         box(f"{name}_hand{side}", (0.15, 0.17, 0.14), (0, 0, -0.62 * s), ms, ap)
         arms[side] = ap
-    CH[name] = dict(root=root, head=hpiv, arms=arms, face=CH.get(name, {}).get("face") or bpy.data.materials["Face_" + name], neck=neck, s=s)
+    CH[name] = dict(root=root, head=hpiv, arms=arms, face=fc.data.materials[0], neck=neck, s=s)
     return CH[name]
 STETH = mat("Steth", (0.03, 0.03, 0.04), 0.4)
 def steth(n):
@@ -173,6 +210,22 @@ ROLES = {
  "CALLER": dict(skin="#aa7452", top="#2f9f8f", pants="#2c3440", hair="#2a1a12", coat="#f4f6f8", hscale=0.97),
  "WRONG": dict(skin="#d8a87e", top="#e8a23a", pants="#3a4f7a", hair="#4a2e1a", coat="#f4f6f8"),
  "TOPPER": dict(skin="#c28e68", top="#5a5ad8", pants="#3a3a5a", hair="#140e0a", coat="#f4f6f8", hscale=0.96),
+ "STU": dict(skin="#cd966e", top="#e8683c", pants="#2c3440", hair="#1a120c", hscale=0.96, face="INTERN"),
+ "MUM": dict(skin="#c08660", top="#b0285a", pants="#b0285a", hair="#1a120c", hscale=0.95, pallu="#f2b53a"),
+ "DAD": dict(skin="#b07a56", top="#5a7a9a", pants="#3a3a44", hair="#3a3a3a", wscale=1.08),
+ "AUNTY": dict(skin="#ce9a70", top="#1f8a70", pants="#1f8a70", hair="#1a120c", hscale=0.95, pallu="#ffd24a"),
+ "UNCLE": dict(skin="#a87050", top="#e8e0c8", pants="#6a5a44", hair="#c8c8cc", bald=True, wscale=1.12),
+ "GRAN": dict(skin="#b88464", top="#efe9dc", pants="#efe9dc", hair="#e6e6ea", hscale=0.9, pallu="#c9b6e4"),
+ "COUSIN": dict(skin="#c89268", top="#20242c", pants="#3a4f7a", hair="#2a1c14", cap="#d63a3a"),
+ "LOVE": dict(skin="#d6a47e", top="#e86f8a", pants="#4a3a5a", hair="#2a1a12", hscale=0.95),
+ "OLD": dict(skin="#c48e68", top="#5a7a9a", pants="#2f3a50", hair="#1a120c", hscale=0.96, coat="#d6d2c4", label="INTERN", lcol="#c9a86a"),
+ "RADIO": dict(skin="#c6926c", top="#303848", pants="#303848", hair="#140e0a", label="RADIO", lcol="#bfe4ff"),
+ "COMMED": dict(skin="#bc825c", top="#2f8f5a", pants="#2f8f5a", hair="#2a1a12", hscale=0.96, label="PSM", lcol="#e8ffe0"),
+ "ATTA": dict(skin="#aa724e", top="#d8842a", pants="#4a3a2a", hair="#1a120c"),
+ "ATTB": dict(skin="#cc966e", top="#3a6ab0", pants="#3a6ab0", hair="#1a120c", hscale=0.95, pallu="#e86f8a"),
+ "ATTC": dict(skin="#9c6646", top="#f0f0ee", pants="#f0f0ee", hair="#2a1c14", wscale=1.1),
+ "ATTD": dict(skin="#ba805a", top="#6a8a3a", pants="#3a3a44", hair="#1a120c", cap="#2d5be0"),
+ "ATTE": dict(skin="#c48c66", top="#8a4a9a", pants="#8a4a9a", hair="#5a5a60", hscale=0.92, pallu="#f0d090"),
  "GASTRO": dict(skin="#cc966c", top="#6b7a2a", pants="#6b7a2a", hair="#3a2a1a", label="GI", lcol="#f4ffc8"),
 }
 SPOT_Y = 0.25
@@ -180,12 +233,17 @@ for n, x in CFG["cast"].items():
     r = ROLES[n]
     if x == "N": character(n, **r, loc=(1.8, 2.7, 0))
     else: character(n, **r, loc=(x, SPOT_Y, 0))
-character("PAT", "#aa7656", "#a9cbe8", "#a9cbe8", "#3a3a3a", parent=BED, loc=(0, 0.45, 0.76), seated=True)
-CH["PAT"]["root"].rotation_euler = Euler((math.radians(-34), 0, 0))
+if not HOME:
+    character("PAT", "#aa7656", "#a9cbe8", "#a9cbe8", "#3a3a3a", parent=BED, loc=(0, 0.45, 0.76), seated=True)
+    CH["PAT"]["root"].rotation_euler = Euler((math.radians(-34), 0, 0))
 for n in CFG["cast"]:
     if n in ("MED", "CARD", "NEURO2", "ER") and not (NIGHT and n == "ER"): steth(n)
     if n in ("SIR", "NODDER", "WRONG"): steth(n)
     if n in ("NODDER", "TOPPER"): box(n + "_tail", (0.16, 0.16, 0.42), (0, 0.32, 0.25), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
+    if n in ("MUM", "AUNTY", "GRAN", "ATTB", "ATTE"): box(n + "_bun", (0.26, 0.22, 0.24), (0, 0.3, 0.45), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.07)
+    if n in ("LOVE", "COMMED"): box(n + "_tail", (0.2, 0.18, 0.55), (0, 0.32, 0.18), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
+    if n == "OLD":
+        for k_, (hx, ry) in enumerate(((-0.16, -0.5), (0.02, 0.2), (0.18, 0.6))): box("OLD_tuft", (0.09, 0.09, 0.17), (hx, -0.02, 0.66), bpy.data.materials["OLD_hair"], CH[n]["head"], 0.02, rot=(0, ry, 0))
     if n == "CALLER": box("CALLER_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["CALLER_hair"], CH[n]["head"], 0.06)
     if n == "NURSE": box("NURSE_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["NURSE_hair"], CH["NURSE"]["head"], 0.06)
     if n in ("ENDO", "ID"): box(n + "_tail", (0.16, 0.16, 0.42), (0, 0.32, 0.25), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
@@ -264,6 +322,17 @@ if "call" in CFG["props"]:
     plane("CPhoneS", (0.175, 0.325), (-0.34, -0.291, hz), img_mat("CPhoneM", f"{W}/tex/phone_nocall.png", 1.1), parent=cr)
 if "SIR" in CH: box("SIR_finger", (0.05, 0.05, 0.16), (0, 0, -0.75), bpy.data.materials["SIR_skin"], CH["SIR"]["arms"]["R"], 0.01)
 BASEZ = {n: CH[n]["root"].location.z for n in CH}
+
+if CFG.get("dim"):
+    w.node_tree.nodes["Background"].inputs["Color"].default_value = (*srgb("#4a5a90"), 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.25
+    for o_ in sc.collection.objects:
+        if o_.type == "LIGHT":
+            o_.data.energy *= 0.42
+            if o_.name.startswith("Rim"): o_.data.color = (0.45, 0.55, 1.0); o_.data.energy *= 2.2
+if HOME:
+    w.node_tree.nodes["Background"].inputs["Color"].default_value = (*srgb("#f0d8c0"), 1)
+    for o_ in sc.collection.objects:
+        if o_.type == "LIGHT" and o_.name.startswith("Ceil"): o_.data.color = (1.0, 0.88, 0.72); o_.data.energy *= 0.8
 
 # ---------- poses ----------
 POSE = {"idle": ((0, -6, 0), (0, 6, 0)), "point": ((0, -6, 0), (-72, -22, 0)), "raise": ((0, -6, 0), (-168, -8, 0)),

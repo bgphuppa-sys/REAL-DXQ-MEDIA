@@ -1,0 +1,104 @@
+{
+ "title": [
+  "DATING A MEDICO",
+  " \u00b7 A TRUE STORY"
+ ],
+ "hook": [
+  "POV: YOU'RE DATING",
+  "A MEDICAL STUDENT"
+ ],
+ "cast": {
+  "LOVE": -2.4,
+  "STU": 2.4
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "l1",
+   "shot": "LOVE",
+   "pose": "cross",
+   "hook": true
+  },
+  {
+   "k": "d1",
+   "shot": "STU",
+   "pose": "shrug"
+  },
+  {
+   "k": "l2",
+   "shot": "LOVE",
+   "pose": "shrug"
+  },
+  {
+   "k": "d2",
+   "shot": "STU",
+   "pose": "hold"
+  },
+  {
+   "k": "l3",
+   "shot": "LOVE",
+   "pose": "point",
+   "v": "s"
+  },
+  {
+   "k": "d3",
+   "shot": "STU",
+   "pose": "point"
+  },
+  {
+   "k": "l4",
+   "shot": "LOVE",
+   "pose": "cross",
+   "v": "s",
+   "sfx": "scratch"
+  },
+  {
+   "k": "d4",
+   "shot": "STU",
+   "pose": "hold"
+  },
+  {
+   "k": "l5",
+   "shot": "LOVE",
+   "pose": "idle",
+   "v": "s"
+  },
+  {
+   "react": "STU",
+   "pose": "idle",
+   "v": "x",
+   "dur": 0.8
+  },
+  {
+   "k": "d5",
+   "shot": "STU",
+   "pose": "shrug",
+   "v": "s"
+  },
+  {
+   "cta": "SEND THIS TO YOUR|MEDICO PARTNER",
+   "sub": "NO MESSAGE. THEY WILL KNOW.",
+   "shot": "LOVE",
+   "pose": "cross",
+   "v": "s",
+   "dur": 2.0
+  }
+ ],
+ "words": {
+  "talk": 1,
+  "when": 1,
+  "never": 1,
+  "time": 1,
+  "acute": 1,
+  "chronic": 1,
+  "love": 1,
+  "diagnosis": 1,
+  "exclusion": 1,
+  "breaking": 1,
+  "symptoms": 1,
+  "radiology": 1,
+  "home": 1
+ },
+ "simple": true,
+ "set": "home"
+}

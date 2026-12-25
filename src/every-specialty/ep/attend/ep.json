@@ -1,0 +1,106 @@
+{
+ "title": [
+  "3 AM NIGHT DUTY",
+  " \u00b7 ONE PATIENT, FIVE RELATIVES"
+ ],
+ "hook": [
+  "POV: 3 AM ON THE WARD",
+  "THE RELATIVES ARRIVE"
+ ],
+ "cast": {
+  "ATTA": -2.3,
+  "ATTB": -4.6,
+  "ATTC": 2.6,
+  "ATTD": 4.8,
+  "ATTE": -7.0,
+  "INTERN": 7.2
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "a1",
+   "shot": "ATTA",
+   "pose": "raise",
+   "v": "x",
+   "hook": true
+  },
+  {
+   "k": "x1",
+   "shot": "INTERN",
+   "pose": "shrug"
+  },
+  {
+   "k": "b1",
+   "shot": "ATTB",
+   "pose": "hold"
+  },
+  {
+   "k": "c1",
+   "shot": "ATTC",
+   "pose": "point",
+   "v": "s"
+  },
+  {
+   "k": "d1",
+   "shot": "ATTD",
+   "pose": "cross"
+  },
+  {
+   "k": "x2",
+   "shot": "INTERN",
+   "pose": "point",
+   "v": "x"
+  },
+  {
+   "k": "e1",
+   "shot": "ATTE",
+   "pose": "hold",
+   "v": "s"
+  },
+  {
+   "react": "INTERN",
+   "pose": "shrug",
+   "v": "x",
+   "dur": 0.8
+  },
+  {
+   "k": "pt",
+   "shot": "PAT",
+   "pose": "idle",
+   "sfx": "scratch"
+  },
+  {
+   "react": "INTERN",
+   "pose": "shrug",
+   "v": "x",
+   "dur": 0.9
+  },
+  {
+   "cta": "SEND THIS TO SOMEONE|ON NIGHT DUTY",
+   "sub": "THEY HAVE MET ALL FIVE",
+   "shot": "INTERN",
+   "pose": "shrug",
+   "v": "s",
+   "dur": 2.0
+  }
+ ],
+ "words": {
+  "drip": 1,
+  "finished": 1,
+  "half": 1,
+  "full": 1,
+  "banana": 1,
+  "survive": 1,
+  "compounder": 1,
+  "injection": 1,
+  "discharge": 1,
+  "10": 1,
+  "ten": 1,
+  "minutes": 1,
+  "bp": 1,
+  "know": 1,
+  "people": 1
+ },
+ "simple": true,
+ "dim": true
+}
