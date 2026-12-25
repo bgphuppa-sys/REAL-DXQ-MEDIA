@@ -32,3 +32,10 @@ inn = (205, 150, 110); ib = [(x, 8, BAG) for x in (4, 5, 10, 11)]; TEAR = (90, 1
 four("INTERN", inn, "n", "wobble", "worry", ib, s=face(inn, "closed", "wobble", "worry", ib + [(x, y, TEAR) for x in (4, 11) for y in (8, 9, 10, 11)]))
 dm = (240, 200, 170); glow = LASH + [(2, 9, BL), (3, 9, BL), (12, 9, BL), (13, 9, BL), (4, 2, W), (5, 2, W), (2, 8, W), (13, 8, W)]
 four("DERM", dm, "n", "smile", "up", glow)
+# ward-rounds episode: consultant and four student types
+sr = (188, 136, 100); GR = (150, 150, 158); mo = [(x, 10, GR) for x in range(4, 12)] + [(4, 11, GR), (11, 11, GR)]
+four("SIR", sr, "n", "flat", "thick", GL((60, 60, 70)) + mo, s=face(sr, "n", "smile", "smug", GL((60, 60, 70)) + mo))
+four("NODDER", (206, 152, 114), "n", "smile", "up", LASH + [(2, 9, BL), (13, 9, BL)])
+four("CALLER", (170, 116, 82), "side", "flat", "up", LASH)
+four("WRONG", (216, 168, 126), "n", "smile", "smug", [], s=face((216, 168, 126), "closed", "smile", "smug", []))
+four("TOPPER", (194, 142, 104), "n", "smile", "up", GL((40, 60, 130)) + LASH)

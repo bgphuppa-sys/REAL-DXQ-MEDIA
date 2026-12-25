@@ -168,6 +168,11 @@ ROLES = {
  "ID": dict(skin="#a06a4c", top="#d9822b", pants="#d9822b", hair="#140e0a", hscale=0.95, label="ID", lcol="#fff2c8"),
  "INTERN": dict(skin="#cd966e", top="#7fc4ff", pants="#3a4f7a", hair="#1a120c", hscale=0.96, coat="#f4f6f8", label="INTERN", lcol="#ffd24a"),
  "DERM": dict(skin="#f0c8aa", top="#b58ad8", pants="#b58ad8", hair="#3a2416", hscale=0.97, label="DERM", lcol="#fff0ff"),
+ "SIR": dict(skin="#bc8864", top="#dfe6f2", pants="#232a3a", hair="#b9bcc4", coat="#f7f7f7", tie="#7a1f2b", hscale=1.04),
+ "NODDER": dict(skin="#ce9872", top="#e86f8a", pants="#4a3a5a", hair="#1a120c", coat="#f4f6f8", hscale=0.95),
+ "CALLER": dict(skin="#aa7452", top="#2f9f8f", pants="#2c3440", hair="#2a1a12", coat="#f4f6f8", hscale=0.97),
+ "WRONG": dict(skin="#d8a87e", top="#e8a23a", pants="#3a4f7a", hair="#4a2e1a", coat="#f4f6f8"),
+ "TOPPER": dict(skin="#c28e68", top="#5a5ad8", pants="#3a3a5a", hair="#140e0a", coat="#f4f6f8", hscale=0.96),
  "GASTRO": dict(skin="#cc966c", top="#6b7a2a", pants="#6b7a2a", hair="#3a2a1a", label="GI", lcol="#f4ffc8"),
 }
 SPOT_Y = 0.25
@@ -179,6 +184,9 @@ character("PAT", "#aa7656", "#a9cbe8", "#a9cbe8", "#3a3a3a", parent=BED, loc=(0,
 CH["PAT"]["root"].rotation_euler = Euler((math.radians(-34), 0, 0))
 for n in CFG["cast"]:
     if n in ("MED", "CARD", "NEURO2", "ER") and not (NIGHT and n == "ER"): steth(n)
+    if n in ("SIR", "NODDER", "WRONG"): steth(n)
+    if n in ("NODDER", "TOPPER"): box(n + "_tail", (0.16, 0.16, 0.42), (0, 0.32, 0.25), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
+    if n == "CALLER": box("CALLER_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["CALLER_hair"], CH[n]["head"], 0.06)
     if n == "NURSE": box("NURSE_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["NURSE_hair"], CH["NURSE"]["head"], 0.06)
     if n in ("ENDO", "ID"): box(n + "_tail", (0.16, 0.16, 0.42), (0, 0.32, 0.25), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
     if n == "SURG": box("SURG_mask", (0.44, 0.04, 0.12), (0, -0.2, -0.02), mat("Mask", srgb("#9fd3e8"), 0.8), CH[n]["head"], 0.01)
@@ -250,14 +258,24 @@ if "spf" in CFG["props"]:
     cyl("SPF", 0.07, 0.3, (0, -0.06, -0.72), mat("SpfM", srgb("#ffe27a"), 0.3), CH["DERM"]["arms"]["R"])
     text("SpfL", "SPF", (0, -0.133, -0.72), 0.05, mat("SpfT", (0.05, 0.05, 0.05), 0.5), parent=CH["DERM"]["arms"]["R"])
 
+if "call" in CFG["props"]:
+    cr = CH["CALLER"]["root"]; hz = CH["CALLER"]["neck"] + 0.2
+    box("CPhone", (0.2, 0.035, 0.36), (-0.34, -0.27, hz), M_K, cr, 0.015)
+    plane("CPhoneS", (0.175, 0.325), (-0.34, -0.291, hz), img_mat("CPhoneM", f"{W}/tex/phone_nocall.png", 1.1), parent=cr)
+if "SIR" in CH: box("SIR_finger", (0.05, 0.05, 0.16), (0, 0, -0.75), bpy.data.materials["SIR_skin"], CH["SIR"]["arms"]["R"], 0.01)
+BASEZ = {n: CH[n]["root"].location.z for n in CH}
+
 # ---------- poses ----------
 POSE = {"idle": ((0, -6, 0), (0, 6, 0)), "point": ((0, -6, 0), (-72, -22, 0)), "raise": ((0, -6, 0), (-168, -8, 0)),
         "cross": ((-72, 0, -62), (-72, 0, 62)), "shrug": ((-40, -48, 0), (-40, 48, 0)), "flex": ((0, -150, 0), (0, 150, 0)),
-        "chin": ((-72, 0, -62), (-147, 75, 0)), "hold": ((0, -6, 0), (-50, -35, 0)), "chart": ((-62, -10, 0), (-62, 10, 0)), "phone": ((-58, 0, -30), (-58, 0, 30))}
+        "chin": ((-72, 0, -62), (-147, 75, 0)), "hold": ((0, -6, 0), (-50, -35, 0)), "chart": ((-62, -10, 0), (-62, 10, 0)), "phone": ((-58, 0, -30), (-58, 0, 30)), "atyou": ((0, -6, 0), (-88, 0, 27)), "duck": ((-55, 0, -22), (-55, 0, 22)), "call": ((0, -6, 0), (-142, 0, 0))}
 def pose(n, p):
     for side, rv in zip(("L", "R"), POSE[p]): CH[n]["arms"][side].rotation_euler = Euler(tuple(math.radians(v) for v in rv))
+    if n != "PAT": CH[n]["root"].location.z = BASEZ[n] - (0.72 if p == "duck" else 0.0)
+    CH[n]["arms"]["R"].scale.z = 0.52 if p == "call" else 1.0
 def faceset(n, v):
     nd = CH[n]["face"].node_tree.nodes
+    CH[n]["head"].rotation_euler.x = math.radians(17) if v == "n" else 0.0
     nd["TALK"].inputs[0].default_value = 1.0 if v == "o" else 0.0
     nd["EXPR"].inputs[0].default_value = 1.0 if v == "x" else 0.0
     nd["SMUG"].inputs[0].default_value = 1.0 if v == "s" else 0.0
@@ -283,6 +301,7 @@ def cam_for(shot):
         h = headpos("NURSE"); setcam((h.x + 0.02, h.y - 1.05, 1.32), (h.x, h.y, 1.27), 40); return
     if shot == "bag": setcam((1.25, 2.2, 0.88), (0.56, 2.95, 0.66), 34); return
     h = headpos(shot)
+    if shot in BASEZ and CH[shot]["root"].location.z < BASEZ[shot] - 0.5: h.z += 0.5
     if shot == "PAT": setcam((h.x + 0.22, h.y - 1.25, h.z + 0.32), (h.x, h.y, h.z - 0.3), 34); return
     setcam((h.x + 0.16, h.y - 1.25, h.z + 0.04), (h.x, h.y, h.z - 0.26), 38)
 
@@ -295,6 +314,7 @@ for e in CFG["seq"]:
         else: need.add((s, "-", "c"))
         if e.get("v2"): need.add((s, p, e["v2"]))
         if e.get("open"): need.add((s, p, e["open"]))
+        if e.get("nod"): need.add((s, p, "n"))
         if e.get("insert"): need.add((e["insert"][0], "-", "c"))
     if "react" in e: need.add((e["react"], e.get("pose", "idle"), e["v"]))
     if "cta" in e: need.add((e["shot"], e.get("pose", "idle"), e["v"]))

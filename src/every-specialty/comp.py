@@ -60,8 +60,8 @@ def caption(d, k, tl, y=1135):
         lw = d.textlength(u, font=f)
         stroke_text(d, (x + lw / 2, y + (1 - pop) * 14), u, f, YEL if iskey(w) else WHITE, 11)
         x += d.textlength(u + " ", font=f)
-def chip(d, who, y=1010):
-    name, col = ROLE[who]; f = XB(36); w = d.textlength(name, font=f) + 44
+def chip(d, who, y=1010, label=None):
+    name, col = ROLE[who]; name = label or name; f = XB(36); w = d.textlength(name, font=f) + 44
     d.rounded_rectangle((WD / 2 - w / 2, y, WD / 2 + w / 2, y + 52), 12, fill=col, outline=WHITE, width=3)
     d.text((WD / 2, y + 27), name, font=f, fill=WHITE, anchor="mm")
 def topbar(d):
@@ -123,18 +123,23 @@ def frame(t):
                 if i < len(e) and e[i] > 0.22: v = s.get("open") or "o"
             elif s.get("v2"): v = s["v2"]
             if s.get("hook") and tl < 0.4: v = s.get("open") or v
+            if s.get("nod") and v != "o" and int(t * 6) % 2: v = "n"
             nm = f"{s['shot']}_{s['pose']}_{v}"
         im = zoomed(still(nm), 1.0 + 0.05 * p + punch)
         ins = nm.endswith('_-_c'); d = ImageDraw.Draw(im)
         if s.get("hook"):
             d.rectangle((0, 200, WD, 424), fill=YEL); d.line((0, 200, WD, 200), fill=INK, width=6); d.line((0, 424, WD, 424), fill=INK, width=6)
-            d.text((WD / 2, 262), "POV: THE 31ST NIGHT", font=BLACK(84), fill=INK, anchor="mm"); d.text((WD / 2, 360), "ROSTER JUST DROPPED", font=BLACK(84), fill=RED, anchor="mm")
+            for txt, yy, col in zip(cfg.get("hook") or ["POV: THE 31ST NIGHT", "ROSTER JUST DROPPED"], (262, 360), (INK, RED)):
+                f = BLACK(84)
+                while d.textlength(txt, font=f) > 1020: f = BLACK(f.size - 4)
+                d.text((WD / 2, yy), txt, font=f, fill=col, anchor="mm")
         else: topbar(d)
         if s.get("clock"):
             f = BLACK(64); w = d.textlength(s["clock"], font=f) + 70
             d.rounded_rectangle((WD / 2 - w / 2, 1300, WD / 2 + w / 2, 1400), 18, fill=(12, 6, 8), outline=RED, width=6)
             d.text((WD / 2, 1350), s["clock"], font=f, fill=(255, 70, 70), anchor="mm")
-        chip(d, s["who"], 1390 if ins else 1010); caption(d, s["k"], tl, 1515 if ins else 1135)
+        duck = s["pose"] == "duck"
+        chip(d, s["who"], 1390 if ins else (450 if duck else 1010), cfg.get("chips", {}).get(s["who"])); caption(d, s["k"], tl, 1515 if ins else (580 if duck else 1135))
         return im
     if s["type"] == "react":
         sh = 16 * max(0, 1 - tl / 0.35)

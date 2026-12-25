@@ -1,0 +1,146 @@
+{
+ "title": [
+  "ONE QUESTION ON ROUNDS",
+  " \u00b7 WHICH ONE ARE YOU?"
+ ],
+ "hook": [
+  "POV: SIR ASKS ONE",
+  "QUESTION ON ROUNDS"
+ ],
+ "chips": {
+  "INTERN": "THE SHOELACE GUY"
+ },
+ "cast": {
+  "SIR": -2.3,
+  "NODDER": -4.4,
+  "INTERN": 2.5,
+  "CALLER": 4.7,
+  "WRONG": 7.2,
+  "TOPPER": -7.0
+ },
+ "props": [
+  "call"
+ ],
+ "seq": [
+  {
+   "k": "q1",
+   "shot": "SIR",
+   "pose": "atyou",
+   "hook": true
+  },
+  {
+   "k": "n1",
+   "shot": "NODDER",
+   "pose": "cross",
+   "nod": true
+  },
+  {
+   "k": "l1",
+   "shot": "INTERN",
+   "pose": "duck"
+  },
+  {
+   "k": "c1",
+   "shot": "CALLER",
+   "pose": "call"
+  },
+  {
+   "k": "w1",
+   "shot": "WRONG",
+   "pose": "raise",
+   "v": "s"
+  },
+  {
+   "k": "g1",
+   "shot": "SIR",
+   "pose": "point",
+   "v": "x",
+   "sfx": "scratch"
+  },
+  {
+   "k": "t1",
+   "shot": "TOPPER",
+   "pose": "raise",
+   "v": "s"
+  },
+  {
+   "k": "g2",
+   "shot": "SIR",
+   "pose": "cross"
+  },
+  {
+   "react": "TOPPER",
+   "pose": "idle",
+   "v": "x",
+   "dur": 1.0
+  },
+  {
+   "k": "pt",
+   "shot": "PAT",
+   "pose": "idle"
+  },
+  {
+   "k": "g3",
+   "shot": "SIR",
+   "pose": "atyou",
+   "v2": "s",
+   "sfx": "ding"
+  },
+  {
+   "card": {
+    "title": "CLUBBING: SAVE THIS",
+    "rows": [
+     [
+      "LUNG",
+      "CANCER \u00b7 BRONCHIECTASIS"
+     ],
+     [
+      "LUNG, ALSO",
+      "ABSCESS \u00b7 ILD \u00b7 CYSTIC FIBROSIS"
+     ],
+     [
+      "HEART",
+      "CYANOTIC CHD \u00b7 ENDOCARDITIS"
+     ],
+     [
+      "GUT & LIVER",
+      "IBD \u00b7 CIRRHOSIS"
+     ],
+     [
+      "THE TRAP",
+      "COPD ALONE DOESN'T CLUB"
+     ]
+    ],
+    "foot": "COPD + clubbing? Look for lung cancer."
+   },
+   "dur": 4.2
+  },
+  {
+   "cta": "SEND THIS TO YOUR|SHOELACE FRIEND",
+   "sub": "AND SAVE THE CARD BEFORE ROUNDS",
+   "shot": "INTERN",
+   "v": "s",
+   "pose": "shrug",
+   "dur": 2.4
+  }
+ ],
+ "words": {
+  "clubbing": 1,
+  "you": 1,
+  "shoelace": 1,
+  "urgent": 1,
+  "copd": 1,
+  "get": 1,
+  "out": 1,
+  "forty": 1,
+  "seven": 1,
+  "47": 1,
+  "one": 1,
+  "cancer": 1,
+  "bronchiectasis": 1,
+  "abscess": 1,
+  "fibrosis": 1,
+  "nine": 1,
+  "round": 1
+ }
+}

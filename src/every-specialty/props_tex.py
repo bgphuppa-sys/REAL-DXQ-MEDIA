@@ -104,3 +104,9 @@ d.text((120, 130), "31 DEC", font=f(30), fill=(20, 20, 30), anchor="mm"); d.text
 d.rectangle((20, 240, 220, 340), fill=(226, 30, 40)); d.text((120, 292), "YOU", font=f(50), fill=Wt, anchor="mm")
 im.save(f"{OUT}/phone.png")
 print("props ok")
+# ward-rounds episode
+monitor("rounds", None, 82, 95, "124/78")
+board("rounds", [("WARD 7 - ROUNDS", B), ("Bed 4: clubbing", Rd), ("Causes = ?", Rd), ("9:00 AM", B), ("No phones :)", Gn)])
+im = Image.new("RGB", (240, 430), (16, 20, 30)); d = ImageDraw.Draw(im)
+d.text((120, 130), "0", font=f(70), fill=Wt, anchor="mm"); d.text((120, 215), "CALLS", font=f(34), fill=(255, 90, 90), anchor="mm")
+im.save(f"{OUT}/phone_nocall.png"); print("rounds props ok")

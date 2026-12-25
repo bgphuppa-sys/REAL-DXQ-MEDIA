@@ -1,0 +1,12 @@
+{
+"q1": ["SIR","bm_george",1.05,"Causes of clubbing. You."],
+"n1": ["NODDER","af_sarah",1.08,"Mmm. Very good question, sir."],
+"l1": ["INTERN","am_puck",1.12,"Sorry sir. My shoelace."],
+"c1": ["CALLER","af_bella",1.14,"Hello? Yes. I'm coming. Very urgent."],
+"w1": ["WRONG","am_eric",1.05,"C O P D, sir!"],
+"g1": ["SIR","bm_george",0.95,"Get. Out."],
+"t1": ["TOPPER","bf_isabella",1.14,"Sir, there are forty seven causes."],
+"g2": ["SIR","bm_george",1.0,"Name one."],
+"pt": ["PAT","am_adam",1.12,"Lung cancer. Bronchiectasis. Abscess. Fibrosis. Sir, I've heard this for nine days."],
+"g3": ["SIR","bm_george",1.08,"Tomorrow, you take the round."]
+}

@@ -1,4 +1,7 @@
 CAPS = {
+"rounds": {"q1": "Causes of clubbing. You.", "n1": "Mmm. Very good question, sir.", "l1": "Sorry sir. My shoelace.", "c1": "Hello? Yes. I'm coming. Very urgent.",
+  "w1": "COPD, sir!", "g1": "Get. Out.", "t1": "Sir, there are 47 causes.", "g2": "Name one.",
+  "pt": "Lung cancer. Bronchiectasis. Abscess. Fibrosis. Sir, I've heard this for 9 days.", "g3": "Tomorrow, you take the round."},
 "ny": {"h1": "31st night duty? Why is it always me?", "m1": "I did Diwali. I did Christmas. Don't even look at me.", "s1": "Drunk people on bikes? I'm scrubbing in at 12.",
   "o1": "Fireworks. Fractures. Best night of the year, bro.", "p1": "And how does this roster make you feel?", "e1": "At 12:01, you'll all be calling me.",
   "d1": "Sorry. What is a night duty?", "pt": "Doctor, I've had this cough since 2019. I wanted it checked before New Year."},
@@ -19,4 +22,6 @@ ROLE = {"NURSE": ("NURSE", (232, 84, 150)), "MED": ("INTERNAL MEDICINE", (59, 11
         "ER": ("EMERGENCY MED", (31, 139, 86)), "ENDO": ("ENDOCRINOLOGY", (194, 69, 122)), "NEURO2": ("NEUROLOGY", (122, 34, 54)), "NEURO": ("NEUROLOGY", (122, 34, 54)),
         "SURG": ("SURGERY", (47, 143, 134)), "ID": ("INFECTIOUS DISEASES", (217, 130, 43)), "GASTRO": ("GASTRO", (107, 122, 42)),
         "INTERN": ("INTERN", (30, 120, 200)), "DERM": ("DERMATOLOGY", (150, 90, 190)),
+        "SIR": ("CONSULTANT", (30, 44, 84)), "NODDER": ("THE NODDER", (232, 84, 120)), "CALLER": ("THE FAKE CALL", (36, 140, 128)),
+        "WRONG": ("CONFIDENTLY WRONG", (214, 130, 30)), "TOPPER": ("THE TOPPER", (86, 86, 200)),
         "PAT": ("PATIENT", (74, 85, 96))}
