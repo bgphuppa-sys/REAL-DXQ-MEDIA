@@ -1,0 +1,149 @@
+{
+ "q1": [
+  "NEURO2",
+  "bm_lewis",
+  1.14,
+  "Resting tremor, rigidity, and a slow shuffle. Diagnosis?",
+  "Resting tremor, rigidity, and a slow shuffle. Diagnosis?"
+ ],
+ "a1": [
+  "NEURO2",
+  "bm_lewis",
+  1.14,
+  "Parkinson's disease.",
+  "Parkinson's disease."
+ ],
+ "q2": [
+  "ENDO",
+  "bf_isabella",
+  1.14,
+  "Dark skin, low sodium, high potassium, low B P.",
+  "Dark skin, low sodium, high potassium, low BP."
+ ],
+ "a2": [
+  "ENDO",
+  "bf_isabella",
+  1.14,
+  "T B can cause it. The answer is Addison's.",
+  "TB can cause it. The answer is Addison's."
+ ],
+ "g2": [
+  "INTERN",
+  "am_puck",
+  1.14,
+  "Is it tuberculosis?",
+  "Is it TUBERCULOSIS?"
+ ],
+ "q3": [
+  "MED",
+  "am_liam",
+  1.16,
+  "Spoon shaped nails, and a craving for ice.",
+  "Spoon-shaped nails and a craving for ice."
+ ],
+ "a3": [
+  "MED",
+  "am_liam",
+  1.16,
+  "Iron deficiency.",
+  "Iron deficiency."
+ ],
+ "q4": [
+  "CARD",
+  "am_eric",
+  1.16,
+  "Fever, a new murmur, and splinters under the nails.",
+  "Fever, a new murmur, and splinters under the nails."
+ ],
+ "a4": [
+  "CARD",
+  "am_eric",
+  1.16,
+  "No! It is infective endocarditis.",
+  "No! It is infective endocarditis."
+ ],
+ "g4": [
+  "INTERN",
+  "am_puck",
+  1.14,
+  "Tee bee, then?",
+  "TB then?"
+ ],
+ "q5": [
+  "NEPH",
+  "af_sarah",
+  1.16,
+  "Frothy urine, puffy face, albumin of two.",
+  "Frothy urine, puffy face, albumin of 2."
+ ],
+ "a5": [
+  "NEPH",
+  "af_sarah",
+  1.16,
+  "Nephrotic syndrome.",
+  "Nephrotic syndrome."
+ ],
+ "q6": [
+  "PULMO",
+  "am_onyx",
+  1.14,
+  "Which T B drug turns your tears orange?",
+  "Which TB drug turns your tears orange?"
+ ],
+ "a6": [
+  "PULMO",
+  "am_onyx",
+  1.14,
+  "Name the drug! Rifampicin.",
+  "Name the drug! Rifampicin."
+ ],
+ "g6": [
+  "INTERN",
+  "am_puck",
+  1.14,
+  "Finally! T B!",
+  "FINALLY! TB!"
+ ],
+ "q7": [
+  "GASTRO",
+  "am_echo",
+  1.14,
+  "Liver failure, confused, hands flapping. First drug?",
+  "Liver failure, confused, hands flapping. First drug?"
+ ],
+ "a7": [
+  "GASTRO",
+  "am_echo",
+  1.14,
+  "Lactulose.",
+  "Lactulose."
+ ],
+ "q8": [
+  "SIR",
+  "bm_george",
+  1.08,
+  "Night sweats, weight loss, white cells in the urine, but the culture is sterile.",
+  "Night sweats, weight loss, white cells in the urine, but the culture is sterile."
+ ],
+ "a8": [
+  "SIR",
+  "bm_george",
+  1.08,
+  "It is T B.",
+  "It IS TB."
+ ],
+ "g8": [
+  "INTERN",
+  "am_puck",
+  1.14,
+  "I am not saying T B.",
+  "I am NOT saying TB."
+ ],
+ "end": [
+  "INTERN",
+  "am_puck",
+  1.08,
+  "And that time, I stayed quiet!",
+  "And THAT time, I stayed quiet!"
+ ]
+}

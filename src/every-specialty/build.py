@@ -229,6 +229,7 @@ ROLES = {
  "ENT": dict(skin="#b67a54", top="#3f6f8f", pants="#2c3440", hair="#1a120c", coat="#f7f7f7", label="ENT", lcol="#2f5f9f"),
  "PAEDS": dict(skin="#d29e76", top="#ff8a3d", pants="#3a6ab0", hair="#3a2416", hscale=0.95, label="PAEDS", lcol="#fff6c8"),
  "EYE": dict(skin="#c08a64", top="#1f6f78", pants="#1f6f78", hair="#1a120c", hscale=0.97, label="EYE", lcol="#d8fbff"),
+ "PULMO": dict(skin="#ae7450", top="#2a7fb8", pants="#2a7fb8", hair="#6a6a70", label="CHEST", lcol="#e0f2ff"),
  "GASTRO": dict(skin="#cc966c", top="#6b7a2a", pants="#6b7a2a", hair="#3a2a1a", label="GI", lcol="#f4ffc8"),
 }
 SPOT_Y = 0.25

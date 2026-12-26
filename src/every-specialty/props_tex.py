@@ -123,3 +123,5 @@ for i, col in enumerate(((90, 140, 200), (200, 110, 90), (110, 160, 110))):
 print("batch props ok")
 monitor("vasc", None, 92, 98, "132/84")
 board("vasc", [("GRAND ROUNDS", B), ("Today: VASCULITIS", Rd), ("Every dept", B), ("asks one", B), ("No phones!", Gn)])
+monitor("tb", None, 104, 95, "108/70")
+board("tb", [("WARD ROUNDS", B), ("Think first.", B), ("Then say TB.", Rd), ("8 beds", B), ("Good luck :)", Gn)])

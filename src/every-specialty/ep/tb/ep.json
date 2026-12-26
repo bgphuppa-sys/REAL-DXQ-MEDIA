@@ -1,0 +1,250 @@
+{
+ "title": [
+  "",
+  ""
+ ],
+ "cast": {
+  "NEURO2": -2.3,
+  "ENDO": -4.6,
+  "MED": -6.9,
+  "CARD": -9.2,
+  "NEPH": 2.4,
+  "PULMO": 4.7,
+  "GASTRO": 7.0,
+  "SIR": 9.3,
+  "INTERN": 0.0
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "q1",
+   "shot": "NEURO2",
+   "pose": "hold"
+  },
+  {
+   "k": "a1",
+   "shot": "NEURO2",
+   "pose": "hold"
+  },
+  {
+   "k": "q2",
+   "shot": "ENDO",
+   "pose": "shrug"
+  },
+  {
+   "k": "g2",
+   "shot": "INTERN",
+   "pose": "raise"
+  },
+  {
+   "k": "a2",
+   "shot": "ENDO",
+   "pose": "shrug"
+  },
+  {
+   "k": "q3",
+   "shot": "MED",
+   "pose": "cross"
+  },
+  {
+   "k": "a3",
+   "shot": "MED",
+   "pose": "cross"
+  },
+  {
+   "k": "q4",
+   "shot": "CARD",
+   "pose": "point"
+  },
+  {
+   "k": "g4",
+   "shot": "INTERN",
+   "pose": "raise"
+  },
+  {
+   "k": "a4",
+   "shot": "CARD",
+   "pose": "point"
+  },
+  {
+   "k": "q5",
+   "shot": "NEPH",
+   "pose": "idle"
+  },
+  {
+   "k": "a5",
+   "shot": "NEPH",
+   "pose": "idle"
+  },
+  {
+   "k": "q6",
+   "shot": "PULMO",
+   "pose": "hold"
+  },
+  {
+   "k": "g6",
+   "shot": "INTERN",
+   "pose": "raise"
+  },
+  {
+   "k": "a6",
+   "shot": "PULMO",
+   "pose": "hold"
+  },
+  {
+   "k": "q7",
+   "shot": "GASTRO",
+   "pose": "shrug"
+  },
+  {
+   "k": "a7",
+   "shot": "GASTRO",
+   "pose": "shrug"
+  },
+  {
+   "k": "q8",
+   "shot": "SIR",
+   "pose": "point"
+  },
+  {
+   "k": "g8",
+   "shot": "INTERN",
+   "pose": "raise"
+  },
+  {
+   "k": "a8",
+   "shot": "SIR",
+   "pose": "point"
+  },
+  {
+   "k": "end",
+   "shot": "INTERN",
+   "pose": "shrug",
+   "v": "s"
+  },
+  {
+   "react": "INTERN",
+   "pose": "shrug",
+   "v": "x"
+  }
+ ],
+ "quiz": [
+  {
+   "role": "NEURO2",
+   "pose": "hold",
+   "q": "q1",
+   "a": "a1",
+   "pct": "1",
+   "label": "Parkinson's"
+  },
+  {
+   "role": "ENDO",
+   "pose": "shrug",
+   "q": "q2",
+   "a": "a2",
+   "pct": "2",
+   "label": "Addison's",
+   "g": "g2"
+  },
+  {
+   "role": "MED",
+   "pose": "cross",
+   "q": "q3",
+   "a": "a3",
+   "pct": "3",
+   "label": "Iron deficiency"
+  },
+  {
+   "role": "CARD",
+   "pose": "point",
+   "q": "q4",
+   "a": "a4",
+   "pct": "4",
+   "label": "Endocarditis",
+   "g": "g4"
+  },
+  {
+   "role": "NEPH",
+   "pose": "idle",
+   "q": "q5",
+   "a": "a5",
+   "pct": "5",
+   "label": "Nephrotic"
+  },
+  {
+   "role": "PULMO",
+   "pose": "hold",
+   "q": "q6",
+   "a": "a6",
+   "pct": "6",
+   "label": "Rifampicin",
+   "g": "g6"
+  },
+  {
+   "role": "GASTRO",
+   "pose": "shrug",
+   "q": "q7",
+   "a": "a7",
+   "pct": "7",
+   "label": "Lactulose"
+  },
+  {
+   "role": "SIR",
+   "pose": "point",
+   "q": "q8",
+   "a": "a8",
+   "pct": "8",
+   "label": "TB (renal)",
+   "g": "g8"
+  }
+ ],
+ "words": {
+  "tremor": 1,
+  "rigidity": 1,
+  "shuffle": 1,
+  "parkinson's": 1,
+  "dark": 1,
+  "sodium": 1,
+  "potassium": 1,
+  "bp": 1,
+  "tb": 1,
+  "addison's": 1,
+  "spoon-shaped": 1,
+  "nails": 1,
+  "ice": 1,
+  "iron": 1,
+  "fever": 1,
+  "murmur": 1,
+  "splinters": 1,
+  "endocarditis": 1,
+  "frothy": 1,
+  "urine": 1,
+  "albumin": 1,
+  "nephrotic": 1,
+  "orange": 1,
+  "rifampicin": 1,
+  "flapping": 1,
+  "confused": 1,
+  "lactulose": 1,
+  "sweats": 1,
+  "weight": 1,
+  "pus": 1,
+  "sterile": 1,
+  "is": 1,
+  "not": 1,
+  "one": 1
+ },
+ "shiftx": -0.17,
+ "lens": 33,
+ "simple": true,
+ "think": 1.05,
+ "header": [
+  "THE INTERN SAYS \u201cTB\u201d TO EVERYTHING",
+  "HOW MANY CAN ",
+  "YOU GET?"
+ ],
+ "cta": [
+  "HOW MANY DID YOU GET? /8",
+  "Send it to the friend who says TB to everything"
+ ]
+}

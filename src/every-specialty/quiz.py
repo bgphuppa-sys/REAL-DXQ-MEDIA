@@ -6,7 +6,9 @@ EP, OUT, MIX = sys.argv[1], sys.argv[2], sys.argv[3]; ED = f"{W}/ep/{EP}"
 cfg = json.load(open(f"{ED}/ep.json")); lines = json.load(open(f"{ED}/lines.json"))
 ENV = json.load(open(f"{ED}/vo/env.json")) if os.path.exists(f"{ED}/vo/env.json") else None
 WORDS = json.load(open(f"{ED}/vo/words.json")); Q = cfg["quiz"]; N = len(Q)
-FPS = 30; WD, HT = 1080, 1920; THINK = 1.25
+FPS = 30; WD, HT = 1080, 1920; THINK = cfg.get("think", 1.25)
+HEAD = cfg.get("header") or [f"{N} SPECIALISTS. 1 VASCULITIS.", "HOW FAR DO ", "YOU GET?"]
+CTA = cfg.get("cta") or [f"COMMENT YOUR SCORE /{N}", "Send it to the one who says vasculitis is easy"]
 def vlen(k): x, sr = sf.read(f"{ED}/vo/{k}.wav"); return len(x) / sr
 def envl(k):
     x, sr = sf.read(f"{ED}/vo/{k}.wav"); x = x.mean(1) if x.ndim > 1 else x; h = int(sr / 15)
@@ -15,8 +17,8 @@ LV = {k: envl(k) for k in lines}
 # ---------- timeline ----------
 SEGS = []; t = 0.0
 for i, q in enumerate(Q):
-    for ph, d in (("q", vlen(q["q"]) + 0.08), ("think", THINK), ("a", vlen(q["a"]) + 0.3)):
-        SEGS.append(dict(ph=ph, i=i, t0=t, t1=t + d, k=q.get(ph))); t += d
+    for ph, d in (("q", vlen(q["q"]) + 0.08), ("think", THINK), ("g", vlen(q["g"]) + 0.12 if q.get("g") else 0), ("a", vlen(q["a"]) + 0.3)):
+        if d: SEGS.append(dict(ph=ph, i=i, t0=t, t1=t + d, k=q.get(ph))); t += d
 for ph, d, k in (("end", vlen("end") + 0.15, "end"), ("cta", 2.6, None)):
     SEGS.append(dict(ph=ph, i=N, t0=t, t1=t + d, k=k)); t += d
 END = t
@@ -29,7 +31,8 @@ BLACK = lambda s: font("Inter-Black.otf", s); XB = lambda s: font("Inter-ExtraBo
 YEL = (255, 212, 0); WHITE = (255, 255, 255); INK = (12, 12, 16); RED = (226, 30, 40); NAVY = (14, 24, 48); GRN = (46, 204, 113)
 ROLE = {"ENT": ("ENT", (50, 100, 150)), "PAEDS": ("PAEDIATRICS", (214, 104, 30)), "CARD": ("CARDIOLOGY", (190, 20, 50)), "EYE": ("OPHTHALMOLOGY", (31, 111, 120)),
         "GASTRO": ("GASTRO", (90, 110, 30)), "NEPH": ("NEPHROLOGY", (91, 47, 143)), "DERM": ("DERMATOLOGY", (150, 90, 190)), "SIR": ("THE PROFESSOR", (122, 31, 43)),
-        "INTERN": ("THE INTERN", (30, 120, 200))}
+        "INTERN": ("THE INTERN", (30, 120, 200)),
+        "NEURO2": ("NEUROLOGY", (122, 34, 54)), "ENDO": ("ENDOCRINE", (194, 69, 122)), "MED": ("MEDICINE", (50, 104, 190)), "PULMO": ("CHEST MEDICINE", (42, 127, 184))}
 _c = {}
 def still(n):
     if n not in _c:
@@ -50,9 +53,9 @@ def fit(d, s, fnt, size, width):
     return fnt(size)
 def header(d):
     d.rounded_rectangle((28, 222, WD - 28, 322), 18, fill=YEL, outline=INK, width=5)
-    s = f"{N} SPECIALISTS. 1 VASCULITIS."; d.text((WD / 2, 272), s, font=fit(d, s, BLACK, 66, 980), fill=INK, anchor="mm")
+    s = HEAD[0]; d.text((WD / 2, 272), s, font=fit(d, s, BLACK, 66, 980), fill=INK, anchor="mm")
     d.rounded_rectangle((110, 334, WD - 110, 412), 16, fill=NAVY, outline=WHITE, width=3)
-    a, b = "HOW FAR DO ", "YOU GET?"; f = BLACK(48); w = d.textlength(a + b, font=f); x = WD / 2 - w / 2
+    a, b = HEAD[1], HEAD[2]; f = BLACK(48); w = d.textlength(a + b, font=f); x = WD / 2 - w / 2
     d.text((x, 373), a, font=f, fill=WHITE, anchor="lm"); d.text((x + d.textlength(a, font=f), 373), b, font=f, fill=YEL, anchor="lm")
 def ladder(d, filled, cur, t, pop=None):
     for i, q in enumerate(Q):
@@ -108,24 +111,26 @@ def frame(t):
         q = Q[i]; v = "c" if ph == "think" else mouth(s["k"], tl)
         base = 1.0 + (0.03 * min(1, tl / dur) if ph == "q" else 0.03 + (0.03 * tl / dur if ph == "think" else 0.0))
         im = zoomed(still(f"{q['role']}_{q['pose']}_{v}"), base + (punch if ph in ("q", "a") else 0))
+    elif ph == "g":
+        im = zoomed(still(f"INTERN_raise_{mouth(s['k'], tl)}"), 1.08 + 0.03 * tl / dur + punch)
     elif ph == "end":
         im = zoomed(still(f"INTERN_shrug_{'o' if mouth('end', tl) == 'o' else 's'}"), 1.06 + punch)
     else:
         im = zoomed(still("INTERN_shrug_x" if tl < 0.5 else "INTERN_shrug_s"), 1.08 + 0.02 * tl / dur)
     im = Image.alpha_composite(im.convert("RGBA"), SCRIM).convert("RGB"); d = ImageDraw.Draw(im); header(d)
     filled = i + 1 if ph == "a" else i
-    ladder(d, filled, i if ph in ("q", "think") else -1, t, (i, tl) if ph == "a" else None)
+    ladder(d, filled, i if ph in ("q", "think", "g") else -1, t, (i, tl) if ph == "a" else None)
     if ph == "q": chip(d, Q[i]["role"]); caption(d, s["k"], tl)
     elif ph == "think":
         f = BLACK(62); d.text((WD / 2, 1412), "ANSWER NOW", font=f, fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=INK)
         d.rounded_rectangle((120, 1462, WD - 120, 1502), 20, fill=(20, 34, 66), outline=WHITE, width=3)
         frac = max(0.0, 1 - tl / dur); d.rounded_rectangle((126, 1468, 126 + (WD - 252) * max(frac, 0.04), 1496), 14, fill=YEL if frac > 0.33 else RED)
     elif ph == "a": chip(d, Q[i]["role"]); caption(d, s["k"], tl)
-    elif ph == "end": chip(d, "INTERN"); caption(d, "end", tl)
+    elif ph in ("g", "end"): chip(d, "INTERN"); caption(d, s["k"], tl)
     else:
         d.rounded_rectangle((60, 1360, WD - 60, 1540), 28, fill=NAVY, outline=YEL, width=6)
-        d.text((WD / 2, 1420), f"COMMENT YOUR SCORE /{N}", font=fit(d, f"COMMENT YOUR SCORE /{N}", BLACK, 62, 900), fill=YEL, anchor="mm")
-        s2 = "Send it to the one who says vasculitis is easy"; d.text((WD / 2, 1494), s2, font=fit(d, s2, BOLD, 38, 900), fill=WHITE, anchor="mm")
+        d.text((WD / 2, 1420), CTA[0], font=fit(d, CTA[0], BLACK, 62, 900), fill=YEL, anchor="mm")
+        s2 = CTA[1]; d.text((WD / 2, 1494), s2, font=fit(d, s2, BOLD, 38, 900), fill=WHITE, anchor="mm")
     d.text((WD / 2, 1590), "Exam revision · not medical advice · AI voices", font=BOLD(24), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=INK)
     return im
 # ---------- soundtrack ----------
@@ -145,6 +150,7 @@ for s in SEGS:
     if ph == "think":
         for j in range(4): add(sfx, s["t0"] + j * THINK / 4, g["mbeep"](1400 + 130 * j, 0.035), 0.16)
     if ph == "a": add(sfx, s["t0"], g["ding"](), 0.17)
+    if ph == "g": add(sfx, s["t0"] - 0.1, g["WH"], 0.12)
     if ph == "end": add(sfx, s["t0"] - 0.05, g["scratch"](), 0.26)
     if ph == "cta": add(sfx, s["t0"], g["ding"](), 0.12)
     if s.get("k"):
