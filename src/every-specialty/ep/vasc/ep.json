@@ -1,0 +1,215 @@
+{
+ "title": [
+  "",
+  ""
+ ],
+ "cast": {
+  "ENT": -2.3,
+  "PAEDS": -4.6,
+  "CARD": -6.9,
+  "EYE": -9.2,
+  "GASTRO": 2.4,
+  "NEPH": 4.7,
+  "DERM": 7.0,
+  "SIR": 9.3,
+  "INTERN": 0.0
+ },
+ "props": [],
+ "seq": [
+  {
+   "k": "q1",
+   "shot": "ENT",
+   "pose": "hold"
+  },
+  {
+   "k": "a1",
+   "shot": "ENT",
+   "pose": "hold"
+  },
+  {
+   "k": "q2",
+   "shot": "PAEDS",
+   "pose": "raise"
+  },
+  {
+   "k": "a2",
+   "shot": "PAEDS",
+   "pose": "raise"
+  },
+  {
+   "k": "q3",
+   "shot": "CARD",
+   "pose": "point"
+  },
+  {
+   "k": "a3",
+   "shot": "CARD",
+   "pose": "point"
+  },
+  {
+   "k": "q4",
+   "shot": "EYE",
+   "pose": "idle"
+  },
+  {
+   "k": "a4",
+   "shot": "EYE",
+   "pose": "idle"
+  },
+  {
+   "k": "q5",
+   "shot": "GASTRO",
+   "pose": "shrug"
+  },
+  {
+   "k": "a5",
+   "shot": "GASTRO",
+   "pose": "shrug"
+  },
+  {
+   "k": "q6",
+   "shot": "NEPH",
+   "pose": "idle"
+  },
+  {
+   "k": "a6",
+   "shot": "NEPH",
+   "pose": "idle"
+  },
+  {
+   "k": "q7",
+   "shot": "DERM",
+   "pose": "shrug"
+  },
+  {
+   "k": "a7",
+   "shot": "DERM",
+   "pose": "shrug"
+  },
+  {
+   "k": "q8",
+   "shot": "SIR",
+   "pose": "point"
+  },
+  {
+   "k": "a8",
+   "shot": "SIR",
+   "pose": "point"
+  },
+  {
+   "k": "end",
+   "shot": "INTERN",
+   "pose": "shrug",
+   "v": "s"
+  },
+  {
+   "react": "INTERN",
+   "pose": "shrug",
+   "v": "x"
+  }
+ ],
+ "quiz": [
+  {
+   "role": "ENT",
+   "pose": "hold",
+   "q": "q1",
+   "a": "a1",
+   "pct": "90%",
+   "label": "GPA"
+  },
+  {
+   "role": "PAEDS",
+   "pose": "raise",
+   "q": "q2",
+   "a": "a2",
+   "pct": "75%",
+   "label": "Coronaries"
+  },
+  {
+   "role": "CARD",
+   "pose": "point",
+   "q": "q3",
+   "a": "a3",
+   "pct": "60%",
+   "label": "Takayasu"
+  },
+  {
+   "role": "EYE",
+   "pose": "idle",
+   "q": "q4",
+   "a": "a4",
+   "pct": "45%",
+   "label": "Steroids first"
+  },
+  {
+   "role": "GASTRO",
+   "pose": "shrug",
+   "q": "q5",
+   "a": "a5",
+   "pct": "30%",
+   "label": "Lungs"
+  },
+  {
+   "role": "NEPH",
+   "pose": "idle",
+   "q": "q6",
+   "a": "a6",
+   "pct": "15%",
+   "label": "Pauci-immune"
+  },
+  {
+   "role": "DERM",
+   "pose": "shrug",
+   "q": "q7",
+   "a": "a7",
+   "pct": "5%",
+   "label": "HLA-B51"
+  },
+  {
+   "role": "SIR",
+   "pose": "point",
+   "q": "q8",
+   "a": "a8",
+   "pct": "1%",
+   "label": "Cogan syndrome"
+  }
+ ],
+ "words": {
+  "saddle": 1,
+  "sinusitis": 1,
+  "urine": 1,
+  "fever": 1,
+  "strawberry": 1,
+  "artery": 1,
+  "coronaries": 1,
+  "pulse": 1,
+  "takayasu": 1,
+  "jaw": 1,
+  "vision": 1,
+  "biopsy": 1,
+  "steroids": 1,
+  "polyarteritis": 1,
+  "spare": 1,
+  "lungs": 1,
+  "crescents": 1,
+  "immunofluorescence": 1,
+  "pauci-immune": 1,
+  "pauci": 1,
+  "immune": 1,
+  "ulcers": 1,
+  "uveitis": 1,
+  "hla": 1,
+  "hla-b51": 1,
+  "keratitis": 1,
+  "vertigo": 1,
+  "deafness": 1,
+  "aortitis": 1,
+  "cogan": 1,
+  "diagnosis": 1,
+  "2": 1,
+  "two": 1
+ },
+ "shiftx": -0.17,
+ "lens": 33,
+ "simple": true
+}

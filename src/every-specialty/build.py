@@ -226,6 +226,9 @@ ROLES = {
  "ATTC": dict(skin="#9c6646", top="#f0f0ee", pants="#f0f0ee", hair="#2a1c14", wscale=1.1),
  "ATTD": dict(skin="#ba805a", top="#6a8a3a", pants="#3a3a44", hair="#1a120c", cap="#2d5be0"),
  "ATTE": dict(skin="#c48c66", top="#8a4a9a", pants="#8a4a9a", hair="#5a5a60", hscale=0.92, pallu="#f0d090"),
+ "ENT": dict(skin="#b67a54", top="#3f6f8f", pants="#2c3440", hair="#1a120c", coat="#f7f7f7", label="ENT", lcol="#2f5f9f"),
+ "PAEDS": dict(skin="#d29e76", top="#ff8a3d", pants="#3a6ab0", hair="#3a2416", hscale=0.95, label="PAEDS", lcol="#fff6c8"),
+ "EYE": dict(skin="#c08a64", top="#1f6f78", pants="#1f6f78", hair="#1a120c", hscale=0.97, label="EYE", lcol="#d8fbff"),
  "GASTRO": dict(skin="#cc966c", top="#6b7a2a", pants="#6b7a2a", hair="#3a2a1a", label="GI", lcol="#f4ffc8"),
 }
 SPOT_Y = 0.25
@@ -244,6 +247,10 @@ for n in CFG["cast"]:
     if n in ("LOVE", "COMMED"): box(n + "_tail", (0.2, 0.18, 0.55), (0, 0.32, 0.18), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
     if n == "OLD":
         for k_, (hx, ry) in enumerate(((-0.16, -0.5), (0.02, 0.2), (0.18, 0.6))): box("OLD_tuft", (0.09, 0.09, 0.17), (hx, -0.02, 0.66), bpy.data.materials["OLD_hair"], CH[n]["head"], 0.02, rot=(0, ry, 0))
+    if n == "ENT":
+        box("ENT_band", (0.55, 0.03, 0.05), (0, -0.262, 0.47), mat("BandM", srgb("#222222"), 0.6), CH[n]["head"], 0.005)
+        cyl("ENT_mirror", 0.085, 0.03, (0.1, -0.29, 0.48), mat("MirrorM", (0.85, 0.88, 0.9), 0.08, em=(0.6, 0.65, 0.7), ems=0.5), CH[n]["head"], rot=(math.radians(90), 0, 0))
+    if n in ("PAEDS", "EYE"): box(n + "_tail", (0.2, 0.18, 0.5), (0, 0.32, 0.2), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
     if n == "CALLER": box("CALLER_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["CALLER_hair"], CH[n]["head"], 0.06)
     if n == "NURSE": box("NURSE_bun", (0.24, 0.2, 0.22), (0, 0.3, 0.45), bpy.data.materials["NURSE_hair"], CH["NURSE"]["head"], 0.06)
     if n in ("ENDO", "ID"): box(n + "_tail", (0.16, 0.16, 0.42), (0, 0.32, 0.25), bpy.data.materials[n + "_hair"], CH[n]["head"], 0.05)
@@ -372,7 +379,8 @@ def cam_for(shot):
     h = headpos(shot)
     if shot in BASEZ and CH[shot]["root"].location.z < BASEZ[shot] - 0.5: h.z += 0.5
     if shot == "PAT": setcam((h.x + 0.22, h.y - 1.25, h.z + 0.32), (h.x, h.y, h.z - 0.3), 34); return
-    setcam((h.x + 0.16, h.y - 1.25, h.z + 0.04), (h.x, h.y, h.z - 0.26), 38)
+    cd.shift_x = CFG.get("shiftx", 0.0)
+    setcam((h.x + 0.16, h.y - 1.25, h.z + 0.04), (h.x, h.y, h.z - 0.26), CFG.get("lens", 38))
 
 # ---------- which stills ----------
 need = set()

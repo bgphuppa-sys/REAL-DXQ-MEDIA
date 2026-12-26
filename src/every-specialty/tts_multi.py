@@ -5,7 +5,8 @@ A, OUT, LJ = sys.argv[1], sys.argv[2], sys.argv[3]
 only = sys.argv[4].split(",") if len(sys.argv) > 4 else None
 k = Kokoro(f"{A}/kokoro-v1.0.onnx", f"{A}/voices-v1.0.bin"); tk = Tokenizer()
 FIX = {"labetalol": "ləbˈɛtəlˌɔːl", "atelectasis": "ˌætəlˈɛktəsɪs", "myxoedema": "mˌɪksədˈiːmə", "meropenem": "mˌɛɹoʊpˈɛnəm",
-       "amlodipine": "æmlˈoʊdɪpˌiːn", "bronchiectasis": "bɹˌɑːŋkɪˈɛktəsɪs"}
+       "amlodipine": "æmlˈoʊdɪpˌiːn", "bronchiectasis": "bɹˌɑːŋkɪˈɛktəsɪs",
+       "takayasu": "tˌɑːkəjˈɑːsuː", "pauci": "pˈɔːsi", "uveitis": "jˌuːvɪˈaɪɾɪs", "cogan": "kˈoʊɡən", "genital": "dʒˈɛnɪtəl"}
 d = {}
 for key, ent in json.load(open(LJ)).items():
     who, voice, sp, text = ent[:4]

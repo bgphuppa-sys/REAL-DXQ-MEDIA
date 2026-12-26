@@ -59,3 +59,7 @@ four("ATTB", (204, 150, 110), "n", "wobble", "worry", BD + LASH)
 four("ATTC", (156, 102, 70), "side", "smirk", "smug", moust((40, 30, 26)))
 four("ATTD", (186, 128, 90), "n", "flat", "n", [])
 four("ATTE", (196, 140, 102), "shy", "smile", "up", BD + LASH + WR((196, 140, 102)))
+# vasculitis quiz specialists
+four("ENT", (182, 122, 84), "n", "smile", "n", moust((40, 30, 26)))
+four("PAEDS", (210, 158, 118), "wide", "smile", "up", LASH + [(2, 9, BL), (13, 9, BL)])
+four("EYE", (192, 138, 100), "n", "flat", "n", GL((40, 60, 120)) + LASH)

@@ -1,0 +1,121 @@
+{
+ "q1": [
+  "ENT",
+  "am_michael",
+  1.16,
+  "Saddle nose, sinusitis, blood in the urine. Diagnosis?",
+  "Saddle nose, sinusitis, blood in the urine. Diagnosis?"
+ ],
+ "a1": [
+  "ENT",
+  "am_michael",
+  1.16,
+  "Granulomatosis with polyangiitis.",
+  "Granulomatosis with polyangiitis."
+ ],
+ "q2": [
+  "PAEDS",
+  "af_bella",
+  1.14,
+  "Five days of fever and a strawberry tongue. Which artery worries us?",
+  "5 days of fever and a strawberry tongue. Which artery worries us?"
+ ],
+ "a2": [
+  "PAEDS",
+  "af_bella",
+  1.14,
+  "The coronaries.",
+  "The coronaries."
+ ],
+ "q3": [
+  "CARD",
+  "am_eric",
+  1.16,
+  "Young woman. I cannot feel her radial pulse. Diagnosis?",
+  "Young woman. I can't feel her radial pulse. Diagnosis?"
+ ],
+ "a3": [
+  "CARD",
+  "am_eric",
+  1.16,
+  "Takayasu arteritis.",
+  "Takayasu arteritis."
+ ],
+ "q4": [
+  "EYE",
+  "af_nova",
+  1.16,
+  "Jaw pain on chewing, and vision is fading. What comes before the biopsy?",
+  "Jaw pain on chewing, and vision is fading. What comes before the biopsy?"
+ ],
+ "a4": [
+  "EYE",
+  "af_nova",
+  1.16,
+  "Steroids. Right now.",
+  "Steroids. Right now."
+ ],
+ "q5": [
+  "GASTRO",
+  "am_onyx",
+  1.16,
+  "Polyarteritis nodosa. Which organ does it usually spare?",
+  "Polyarteritis nodosa. Which organ does it usually spare?"
+ ],
+ "a5": [
+  "GASTRO",
+  "am_onyx",
+  1.16,
+  "The lungs.",
+  "The lungs."
+ ],
+ "q6": [
+  "NEPH",
+  "af_sarah",
+  1.16,
+  "Crescents on biopsy, but almost nothing on immunofluorescence. What pattern?",
+  "Crescents on biopsy, but almost nothing on immunofluorescence. What pattern?"
+ ],
+ "a6": [
+  "NEPH",
+  "af_sarah",
+  1.16,
+  "Pauci immune.",
+  "Pauci-immune."
+ ],
+ "q7": [
+  "DERM",
+  "bf_isabella",
+  1.14,
+  "Mouth ulcers, genital ulcers, and uveitis. Which H L A?",
+  "Mouth ulcers, genital ulcers and uveitis. Which HLA?"
+ ],
+ "a7": [
+  "DERM",
+  "bf_isabella",
+  1.14,
+  "B fifty one.",
+  "HLA-B51."
+ ],
+ "q8": [
+  "SIR",
+  "bm_george",
+  1.08,
+  "Last one. Keratitis, vertigo, deafness, and aortitis.",
+  "Last one. Keratitis, vertigo, deafness and aortitis."
+ ],
+ "a8": [
+  "SIR",
+  "bm_george",
+  1.08,
+  "Cogan syndrome.",
+  "Cogan syndrome."
+ ],
+ "end": [
+  "INTERN",
+  "am_puck",
+  1.1,
+  "I got two. Please don't tell anyone.",
+  "I got 2. Please don't tell anyone."
+ ]
+}

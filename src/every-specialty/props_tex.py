@@ -121,3 +121,5 @@ for i, col in enumerate(((90, 140, 200), (200, 110, 90), (110, 160, 110))):
     d.rectangle((0, 0, 299, 359), outline=(120, 80, 40), width=18); d.rectangle((40, 40, 260, 320), fill=col)
     d.ellipse((110, 90, 190, 170), fill=(232, 190, 150)); d.rectangle((90, 180, 210, 320), fill=(60, 60, 80)); im.save(f"{OUT}/photo{i}.png")
 print("batch props ok")
+monitor("vasc", None, 92, 98, "132/84")
+board("vasc", [("GRAND ROUNDS", B), ("Today: VASCULITIS", Rd), ("Every dept", B), ("asks one", B), ("No phones!", Gn)])
